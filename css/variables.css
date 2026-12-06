@@ -1,0 +1,256 @@
+/* ==========================================================================
+   Valleysoft Portal - design tokens (source: DESIGN.md)
+   Every colour, font, size, radius, shadow and spacing value lives here.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Inter Variable";
+  src: url("../assets/fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ---- Brand scales ---------------------------------------------------- */
+  --navy-50: #eef3fb;  --navy-100: #d6e1f3; --navy-200: #adc2e6; --navy-300: #7b9bd2;
+  --navy-400: #4a72b8; --navy-500: #2a5197; --navy-600: #173a78; --navy-700: #0c2a5c;
+  --navy-800: #06214f; --navy-900: #001944; --navy-950: #000d26;
+
+  --blue-50: #eff6ff;  --blue-100: #dbeafe; --blue-200: #bfdbfe; --blue-300: #93c5fd;
+  --blue-400: #60a5fa; --blue-500: #3b82f6; --blue-600: #2563eb; --blue-700: #1d4ed8;
+  --blue-800: #1e40af; --blue-900: #1e3a8a;
+
+  --slate-50: #f8fafc;  --slate-100: #f1f5f9; --slate-200: #e2e8f0; --slate-300: #cbd5e1;
+  --slate-400: #94a3b8; --slate-500: #64748b; --slate-600: #475569; --slate-700: #334155;
+  --slate-800: #1e293b; --slate-900: #0f172a; --slate-950: #020617;
+
+  --cyan-300: #67e8f9; --cyan-500: #06b6d4;
+  --white: #ffffff;
+
+  /* ---- Semantic (light content area) ----------------------------------- */
+  --primary-50: var(--blue-50);
+  --primary-100: var(--blue-100);
+  --primary-300: var(--blue-300);
+  --primary-500: var(--blue-500);
+  --primary-600: var(--blue-600);
+  --primary-700: var(--blue-700);
+  --primary-800: var(--blue-800);
+
+  --color-bg: var(--slate-50);
+  --color-surface: var(--white);
+  --color-surface-raised: var(--white);
+  --color-surface-hover: var(--slate-100);
+  --color-surface-hover-60: rgb(241 245 249 / .6);
+  --color-border: var(--slate-200);
+  --color-fg: var(--slate-900);
+  --color-fg-strong: var(--slate-800);
+  --color-muted: var(--slate-500);
+  --color-on-primary: var(--white);
+  --color-link: var(--primary-600);
+
+  --success: #16a34a;  --success-strong: #15803d;  --success-soft: rgb(22 163 74 / .1);  --success-track: rgb(22 163 74 / .15);
+  --warning: #d97706;  --warning-strong: #b45309;  --warning-soft: rgb(217 119 6 / .1);  --warning-track: rgb(217 119 6 / .15);
+  --danger: #dc2626;   --danger-strong: #b91c1c;   --danger-soft: rgb(220 38 38 / .1);   --danger-track: rgb(220 38 38 / .15);
+  --info: #2563eb;
+  --primary-track: rgb(59 130 246 / .15);
+
+  --focus-ring: 0 0 0 3px rgb(59 130 246 / .45);
+  --ring-primary: 0 0 0 4px var(--primary-300);
+  --ring-neutral: 0 0 0 4px var(--slate-100);
+
+  /* ---- Chrome (header, cluster rail, side nav): always dark ------------ */
+  --chrome-bg: var(--navy-900);
+  --chrome-fg: #ededed;
+  --chrome-fg-strong: var(--white);
+  --chrome-muted: #a3a3a3;
+  --chrome-border: rgb(173 194 230 / .16);
+  --chrome-hover: rgb(255 255 255 / .06);
+  --chrome-active-bg: rgb(59 130 246 / .15);
+  --chrome-active-fg: var(--blue-300);
+  --chrome-avatar-bg: rgb(59 130 246 / .2);
+  --chrome-input-bg: rgb(255 255 255 / .06);
+  --chrome-input-border: rgb(173 194 230 / .22);
+  --chrome-menu-bg: #0a0a0a;
+  --chrome-menu-border: #262626;
+  --chrome-menu-hover: #1c1c1c;
+
+  /* ---- Charts ---------------------------------------------------------- */
+  --chart-1: #2a78d6;
+  --chart-2: #eb6834;
+  --chart-3: #1baf7a;
+  --chart-4: #eda100;
+  --chart-5: var(--navy-300);   /* mockup extension */
+  --chart-6: var(--cyan-500);   /* mockup extension */
+  --chart-grid: var(--slate-200);
+  --chart-track: var(--slate-100);
+
+  /* ---- CRM stages (badge variant + solid fill) ------------------------- */
+  --stage-lead: var(--slate-400);
+  --stage-qualified: var(--blue-400);
+  --stage-proposal: var(--blue-600);
+  --stage-negotiation: var(--warning);
+  --stage-won: var(--success);
+  --stage-lost: var(--danger);
+
+  /* ---- Activity types (icon tile tint + icon colour) ------------------- */
+  --activity-call-bg: var(--primary-50);      --activity-call-fg: var(--primary-600);
+  --activity-meeting-bg: rgb(27 175 122 / .12); --activity-meeting-fg: #13875e;
+  --activity-email-bg: rgb(235 104 52 / .12);   --activity-email-fg: #c2511f;
+  --activity-todo-bg: rgb(237 161 0 / .14);     --activity-todo-fg: var(--warning-strong);
+
+  /* ---- Badges ---------------------------------------------------------- */
+  --badge-neutral-bg: var(--slate-100);  --badge-neutral-fg: var(--slate-800);
+  --badge-primary-bg: var(--blue-100);   --badge-primary-fg: var(--blue-800);
+  --badge-success-bg: var(--success-soft); --badge-success-fg: var(--success-strong);
+  --badge-warning-bg: var(--warning-soft); --badge-warning-fg: var(--warning-strong);
+  --badge-danger-bg: var(--danger-soft);   --badge-danger-fg: var(--danger-strong);
+
+  /* ---- Avatar ---------------------------------------------------------- */
+  --avatar-bg: var(--blue-100);
+  --avatar-fg: var(--blue-800);
+
+  /* ---- Typography ------------------------------------------------------ */
+  --font-sans: "Inter Variable", "Inter", "Noto Sans Arabic", ui-sans-serif, system-ui,
+               -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text-2xs: 9px;      --lh-2xs: 9px;       /* cluster rail labels */
+  --text-3xs: 10px;     --lh-3xs: 14px;      /* tiny counts, axis labels */
+  --text-th: 11px;      --lh-th: 15.7px;     /* table headers, eyebrow labels */
+  --text-xs: 13.2px;    --lh-xs: 17.6px;     /* meta, badges, descriptions */
+  --text-nav: 13px;     --lh-nav: 19.5px;    /* side navigation */
+  --text-control: 14px; --lh-control: 20px;  /* inputs, selects */
+  --text-sm: 14.8px;    --lh-sm: 21.14px;    /* body, table cells, buttons */
+  --text-base: 18px;    --lh-base: 27px;     /* page / drawer title */
+  --text-xl: 20px;      --lh-xl: 28px;       /* donut centre value */
+  --text-2xl: 24px;     --lh-2xl: 32px;      /* KPI value */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --tracking-tight: -0.025em;
+  --tracking-wide: 0.025em;
+
+  /* ---- Spacing (4px scale) -------------------------------------------- */
+  --space-px: 1px;
+  --space-0-5: 2px;
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-2-5: 10px;
+  --space-3: 12px;
+  --space-3-5: 14px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* ---- Radius (as rendered by the portal) ------------------------------ */
+  --radius-xs: 1px;
+  --radius-control: 4px;   /* buttons, nav items, search box, pagination */
+  --radius-input: 8px;     /* form inputs, selects */
+  --radius-card: 12px;     /* cards, tables, dropdowns */
+  --radius-panel: 16px;    /* content panel corner */
+  --radius-bar: 3px;       /* chart bars */
+  --radius-full: 9999px;
+
+  /* ---- Shadows --------------------------------------------------------- */
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / .05);
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / .06);
+  --shadow-md: 0 4px 16px -4px rgb(15 23 42 / .12);
+  --shadow-lg: 0 24px 48px -16px rgb(0 25 68 / .28);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / .1), 0 8px 10px -6px rgb(0 0 0 / .1);
+
+  /* ---- Motion ---------------------------------------------------------- */
+  --duration: .18s;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+
+  /* ---- Layout dimensions ---------------------------------------------- */
+  --header-h: 44px;
+  --rail-w: 56px;
+  --rail-item-h: 48px;
+  --rail-indicator-w: 3px;
+  --rail-indicator-h: 24px;
+  --sidenav-w: 240px;
+  --logo-h: 28px;
+  --control-h-sm: 32px;
+  --control-h: 36px;
+  --btn-h-sm: 34px;
+  --icon-btn-sm: 28px;
+  --icon-btn-md: 36px;
+  --row-action: 32px;
+  --avatar-sm: 28px;
+  --avatar-md: 36px;
+  --icon-tile: 32px;
+  --dot: 10px;
+  --bar-h: 8px;
+  --count-badge: 16px;
+  --search-max: 384px;
+  --header-search-w: 360px;
+  --dropdown-w: 256px;
+  --donut-size: 144px;
+  --donut-stroke: 14px;
+  --donut-stack-at: 448px;
+  --page-max: 1600px;
+  --drawer-w: 576px;
+  --border-w: 1px;
+  --border-w-thick: 2px;
+  --dropdown-min-w: 200px;
+  --spark-w: 96px;
+  --spark-h: 36px;
+  --stage-label-w: 112px;
+  --stage-figures-w: 150px;
+  --meter-min-w: 96px;
+  --target-min-w: 200px;
+  --target-text-w: 132px;
+  --share-w: 44px;
+  --lh-tight: 1.25;
+  --lh-none: 1;
+  --backdrop: rgb(2 6 23 / .5);
+  --opacity-disabled: .5;
+  --opacity-dim: .35;
+  --opacity-hover: .8;
+
+  /* ---- Icon sizes ------------------------------------------------------ */
+  --icon-xs: 13px;
+  --icon-sm: 14px;
+  --icon-md: 16px;
+  --icon-nav: 17px;
+  --icon-lg: 18px;
+  --icon-xl: 20px;
+
+
+  /* ---- Tag colours (soft bg + strong text, like badges) ---------------- */
+  --tag-slate-bg: var(--slate-100);          --tag-slate-fg: var(--slate-700);
+  --tag-blue-bg: var(--blue-100);            --tag-blue-fg: var(--blue-800);
+  --tag-navy-bg: var(--navy-100);            --tag-navy-fg: var(--navy-700);
+  --tag-cyan-bg: rgb(6 182 212 / .14);       --tag-cyan-fg: #0e7490;
+  --tag-green-bg: var(--success-soft);       --tag-green-fg: var(--success-strong);
+  --tag-amber-bg: rgb(237 161 0 / .16);      --tag-amber-fg: var(--warning-strong);
+  --tag-orange-bg: rgb(235 104 52 / .14);    --tag-orange-fg: #c2511f;
+  --tag-red-bg: var(--danger-soft);          --tag-red-fg: var(--danger-strong);
+
+  /* ---- Overlays & list pages ------------------------------------------ */
+  --modal-w: 448px;
+  --toast-w: 384px;
+  --swatch: 28px;
+  --search-min: 192px;
+  --textarea-h: 96px;
+  --clamp-w: 240px;
+  --chips-input-min: 120px;
+  --ring-surface: 0 0 0 2px var(--white);
+  --z-modal: 70;
+  --z-toast: 80;
+
+  /* ---- Kanban ---------------------------------------------------------- */
+  --kanban-col-min: 232px;
+  --kanban-col-max: 340px;
+  --kanban-folded-w: 48px;
+  --kanban-drop-min: 120px;
+
+  /* ---- Z-index --------------------------------------------------------- */
+  --z-dropdown: 50;
+  --z-drawer: 60;
+}
