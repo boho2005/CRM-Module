@@ -85,6 +85,11 @@
   <symbol id="i-chart-pie" viewBox="0 0 24 24"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></symbol>
   <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
   <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+  <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
 </svg>
 
 <div class="app">
@@ -102,7 +107,7 @@
       <label class="header-search" role="search">
         <svg class="icon"><use href="#i-search"/></svg>
         <span class="sr-only">Search CRM</span>
-        <input type="search" placeholder="Search leads, opportunities, contacts…">
+        <input type="search" placeholder="Search leads, opportunities, accounts…">
       </label>
     </div>
 
@@ -119,10 +124,10 @@
         </div>
       </div>
 
-      <a class="header-icon-btn" href="activities.html" title="My activities: 7 need attention">
+      <a class="header-icon-btn" href="activities.html" title="Activities" data-bell>
         <svg class="icon icon--lg"><use href="#i-bell"/></svg>
         <span class="header-icon-btn__count">7</span>
-        <span class="sr-only">Activities, 7</span>
+        <span class="sr-only">Activities</span>
       </a>
       <a class="header-icon-btn" href="#" title="Inbox">
         <svg class="icon icon--lg"><use href="#i-inbox"/></svg>
@@ -186,14 +191,14 @@
             <svg class="icon icon--sm side-nav__chevron"><use href="#i-chevron-right"/></svg>
           </button>
           <ul class="side-nav__children" id="grp-sales">
-            <li><a class="side-nav__child" href="pipeline.html">My Pipeline</a></li>
+            <li><a class="side-nav__child" href="pipeline.html">Pipeline</a></li>
             <li><a class="side-nav__child" href="opportunities.html">Opportunities</a></li>
             <li><a class="side-nav__child" href="leads.html">Leads</a></li>
             <li><a class="side-nav__child" href="accounts.html">Accounts</a></li>
-            <li><a class="side-nav__child" href="activities.html">My Activities</a></li>
+            <li><a class="side-nav__child" href="activities.html">Activities</a></li>
           </ul>
         </li>
-        <li>
+        <li hidden data-reporting>
           <button class="side-nav__group-btn" type="button" aria-expanded="false" aria-controls="grp-reporting">
             <svg class="icon icon--nav"><use href="#i-chart-column"/></svg>
             <span class="side-nav__group-label">Reporting</span>
@@ -211,7 +216,7 @@
             <li><a class="side-nav__child" href="report-sources.html">Lead Source Analysis</a></li>
           </ul>
         </li>
-        <li>
+        <li data-admin-only>
           <button class="side-nav__group-btn" type="button" aria-expanded="false" aria-controls="grp-config">
             <svg class="icon icon--nav"><use href="#i-settings"/></svg>
             <span class="side-nav__group-label">Configuration</span>
@@ -231,7 +236,7 @@
     <div class="nav-backdrop"></div>
 
     <!-- ===================== CONTENT PANEL ===================== -->
-    <main class="app-content">
+    <main class="app-content"><div class="screen" data-list-screen>
       <div class="page-header">
         <div class="page-header__text">
           <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -263,15 +268,15 @@
           </div>
           <div class="table-wrap">
             <table class="table">
-              <thead><tr><th class="first is-sorted"><span class="sort">Activity type <svg class="icon"><use href="#i-arrow-up"/></svg></span></th><th class=""><span class="sort">Category <svg class="icon"><use href="#i-chevrons-up-down"/></svg></span></th><th class="">Default summary</th><th class="num"><span class="sort">Default due <svg class="icon"><use href="#i-chevrons-up-down"/></svg></span></th><th class="num"><span class="sort">Planned <svg class="icon"><use href="#i-chevrons-up-down"/></svg></span></th><th class=""><span class="sort">Status <svg class="icon"><use href="#i-chevrons-up-down"/></svg></span></th><th class="last right">Actions</th></tr></thead>
+              <thead><tr><th class="first is-sorted"><span class="sort">Activity type <svg class="icon"><use href="#i-arrow-up"/></svg></span></th><th class=""><span class="sort">Category <svg class="icon"><use href="#i-chevrons-up-down"/></svg></span></th><th class="">Default summary</th><th class=""><span class="sort">Default due <svg class="icon"><use href="#i-chevrons-up-down"/></svg></span></th><th class=""><span class="sort">Status <svg class="icon"><use href="#i-chevrons-up-down"/></svg></span></th><th class="last right">Actions</th></tr></thead>
               <tbody>
-<tr data-record="{&quot;name&quot;: &quot;Call&quot;, &quot;category&quot;: &quot;Call&quot;, &quot;summary&quot;: &quot;Follow-up call&quot;, &quot;delay&quot;: 2, &quot;active&quot;: true}"><td class="first"><span class="name-cell"><span class="activity__icon activity__icon--call"><svg class="icon"><use href="#i-phone"/></svg></span><a class="cell-title" href="#" data-edit>Call</a></span></td><td>Call</td><td>Follow-up call</td><td class="num">in 2 days</td><td class="num">34</td><td><span class="badge badge--success">Active</span></td><td class="last"><div class="row-actions"><button class="icon-btn icon-btn--row" type="button" title="View" data-view><svg class="icon"><use href="#i-eye"/></svg></button><button class="icon-btn icon-btn--row" type="button" title="Edit" data-edit><svg class="icon"><use href="#i-pencil"/></svg></button><button class="icon-btn icon-btn--row" type="button" title="Delete" data-delete><svg class="icon"><use href="#i-trash-2"/></svg></button></div></td></tr>
-<tr data-record="{&quot;name&quot;: &quot;Meeting&quot;, &quot;category&quot;: &quot;Meeting&quot;, &quot;summary&quot;: &quot;Meeting with customer&quot;, &quot;delay&quot;: 5, &quot;active&quot;: true}"><td class="first"><span class="name-cell"><span class="activity__icon activity__icon--meeting"><svg class="icon"><use href="#i-calendar"/></svg></span><a class="cell-title" href="#" data-edit>Meeting</a></span></td><td>Meeting</td><td>Meeting with customer</td><td class="num">in 5 days</td><td class="num">21</td><td><span class="badge badge--success">Active</span></td><td class="last"><div class="row-actions"><button class="icon-btn icon-btn--row" type="button" title="View" data-view><svg class="icon"><use href="#i-eye"/></svg></button><button class="icon-btn icon-btn--row" type="button" title="Edit" data-edit><svg class="icon"><use href="#i-pencil"/></svg></button><button class="icon-btn icon-btn--row" type="button" title="Delete" data-delete><svg class="icon"><use href="#i-trash-2"/></svg></button></div></td></tr>
-<tr data-record="{&quot;name&quot;: &quot;Email&quot;, &quot;category&quot;: &quot;Email&quot;, &quot;summary&quot;: &quot;Send email&quot;, &quot;delay&quot;: 1, &quot;active&quot;: true}"><td class="first"><span class="name-cell"><span class="activity__icon activity__icon--email"><svg class="icon"><use href="#i-mail"/></svg></span><a class="cell-title" href="#" data-edit>Email</a></span></td><td>Email</td><td>Send email</td><td class="num">in 1 day</td><td class="num">27</td><td><span class="badge badge--success">Active</span></td><td class="last"><div class="row-actions"><button class="icon-btn icon-btn--row" type="button" title="View" data-view><svg class="icon"><use href="#i-eye"/></svg></button><button class="icon-btn icon-btn--row" type="button" title="Edit" data-edit><svg class="icon"><use href="#i-pencil"/></svg></button><button class="icon-btn icon-btn--row" type="button" title="Delete" data-delete><svg class="icon"><use href="#i-trash-2"/></svg></button></div></td></tr>
-<tr data-record="{&quot;name&quot;: &quot;To-Do&quot;, &quot;category&quot;: &quot;To-Do&quot;, &quot;summary&quot;: &quot;&quot;, &quot;delay&quot;: 3, &quot;active&quot;: true}"><td class="first"><span class="name-cell"><span class="activity__icon activity__icon--todo"><svg class="icon"><use href="#i-square-check"/></svg></span><a class="cell-title" href="#" data-edit>To-Do</a></span></td><td>To-Do</td><td><span class=cell-muted>—</span></td><td class="num">in 3 days</td><td class="num">18</td><td><span class="badge badge--success">Active</span></td><td class="last"><div class="row-actions"><button class="icon-btn icon-btn--row" type="button" title="View" data-view><svg class="icon"><use href="#i-eye"/></svg></button><button class="icon-btn icon-btn--row" type="button" title="Edit" data-edit><svg class="icon"><use href="#i-pencil"/></svg></button><button class="icon-btn icon-btn--row" type="button" title="Delete" data-delete><svg class="icon"><use href="#i-trash-2"/></svg></button></div></td></tr>
-<tr data-record="{&quot;name&quot;: &quot;Product Demo&quot;, &quot;category&quot;: &quot;Meeting&quot;, &quot;summary&quot;: &quot;Product demo for the customer team&quot;, &quot;delay&quot;: 7, &quot;active&quot;: true}"><td class="first"><span class="name-cell"><span class="activity__icon activity__icon--meeting"><svg class="icon"><use href="#i-calendar"/></svg></span><a class="cell-title" href="#" data-edit>Product Demo</a></span></td><td>Meeting</td><td>Product demo for the customer team</td><td class="num">in 7 days</td><td class="num">6</td><td><span class="badge badge--success">Active</span></td><td class="last"><div class="row-actions"><button class="icon-btn icon-btn--row" type="button" title="View" data-view><svg class="icon"><use href="#i-eye"/></svg></button><button class="icon-btn icon-btn--row" type="button" title="Edit" data-edit><svg class="icon"><use href="#i-pencil"/></svg></button><button class="icon-btn icon-btn--row" type="button" title="Delete" data-delete><svg class="icon"><use href="#i-trash-2"/></svg></button></div></td></tr>
-<tr data-record="{&quot;name&quot;: &quot;Upload Signed Contract&quot;, &quot;category&quot;: &quot;Upload document&quot;, &quot;summary&quot;: &quot;Upload the signed contract&quot;, &quot;delay&quot;: 3, &quot;active&quot;: true}"><td class="first"><span class="name-cell"><span class="activity__icon activity__icon--upload"><svg class="icon"><use href="#i-upload"/></svg></span><a class="cell-title" href="#" data-edit>Upload Signed Contract</a></span></td><td>Upload document</td><td>Upload the signed contract</td><td class="num">in 3 days</td><td class="num">4</td><td><span class="badge badge--success">Active</span></td><td class="last"><div class="row-actions"><button class="icon-btn icon-btn--row" type="button" title="View" data-view><svg class="icon"><use href="#i-eye"/></svg></button><button class="icon-btn icon-btn--row" type="button" title="Edit" data-edit><svg class="icon"><use href="#i-pencil"/></svg></button><button class="icon-btn icon-btn--row" type="button" title="Delete" data-delete><svg class="icon"><use href="#i-trash-2"/></svg></button></div></td></tr>
-<tr data-record="{&quot;name&quot;: &quot;Site Visit&quot;, &quot;category&quot;: &quot;Meeting&quot;, &quot;summary&quot;: &quot;Visit customer site&quot;, &quot;delay&quot;: 10, &quot;active&quot;: false}" class="is-archived"><td class="first"><span class="name-cell"><span class="activity__icon activity__icon--meeting"><svg class="icon"><use href="#i-calendar"/></svg></span><a class="cell-title" href="#" data-edit>Site Visit</a></span></td><td>Meeting</td><td>Visit customer site</td><td class="num">in 10 days</td><td class="num">0</td><td><span class="badge badge--neutral">Archived</span></td><td class="last"><div class="row-actions"><button class="icon-btn icon-btn--row" type="button" title="View" data-view><svg class="icon"><use href="#i-eye"/></svg></button><button class="icon-btn icon-btn--row" type="button" title="Edit" data-edit><svg class="icon"><use href="#i-pencil"/></svg></button><button class="icon-btn icon-btn--row" type="button" title="Delete" data-delete><svg class="icon"><use href="#i-trash-2"/></svg></button></div></td></tr>
+<tr data-record="{&quot;name&quot;: &quot;Call&quot;, &quot;category&quot;: &quot;Call&quot;, &quot;summary&quot;: &quot;Follow-up call&quot;, &quot;delay&quot;: 2, &quot;active&quot;: true, &quot;id&quot;: &quot;call&quot;, &quot;created&quot;: &quot;04/01/2026, 09:02&quot;, &quot;updated&quot;: &quot;04/01/2026, 09:02&quot;}"><td class="first"><span class="name-cell"><span data-field="category" data-as="tile"><span class="activity__icon activity__icon--call"><svg class="icon"><use href="#i-phone"/></svg></span></span><a class="cell-title" href="#view/call" data-field="name" data-as="text">Call</a></span></td><td data-field="category" data-as="text">Call</td><td data-field="summary" data-as="text">Follow-up call</td><td data-field="delay" data-as="due">in 2 days</td><td data-field="active" data-as="status"><span class="badge badge--success">Active</span></td><td class="last"><div class="row-actions"><button class="icon-btn icon-btn--row" type="button" title="View" data-view><svg class="icon"><use href="#i-eye"/></svg></button><button class="icon-btn icon-btn--row" type="button" title="Edit" data-edit><svg class="icon"><use href="#i-pencil"/></svg></button><button class="icon-btn icon-btn--row" type="button" title="Delete" data-delete><svg class="icon"><use href="#i-trash-2"/></svg></button></div></td></tr>
+<tr data-record="{&quot;name&quot;: &quot;Meeting&quot;, &quot;category&quot;: &quot;Meeting&quot;, &quot;summary&quot;: &quot;Meeting with customer&quot;, &quot;delay&quot;: 5, &quot;active&quot;: true, &quot;id&quot;: &quot;meeting&quot;, &quot;created&quot;: &quot;04/01/2026, 09:03&quot;, &quot;updated&quot;: &quot;04/01/2026, 09:03&quot;}"><td class="first"><span class="name-cell"><span data-field="category" data-as="tile"><span class="activity__icon activity__icon--meeting"><svg class="icon"><use href="#i-calendar"/></svg></span></span><a class="cell-title" href="#view/meeting" data-field="name" data-as="text">Meeting</a></span></td><td data-field="category" data-as="text">Meeting</td><td data-field="summary" data-as="text">Meeting with customer</td><td data-field="delay" data-as="due">in 5 days</td><td data-field="active" data-as="status"><span class="badge badge--success">Active</span></td><td class="last"><div class="row-actions"><button class="icon-btn icon-btn--row" type="button" title="View" data-view><svg class="icon"><use href="#i-eye"/></svg></button><button class="icon-btn icon-btn--row" type="button" title="Edit" data-edit><svg class="icon"><use href="#i-pencil"/></svg></button><button class="icon-btn icon-btn--row" type="button" title="Delete" data-delete><svg class="icon"><use href="#i-trash-2"/></svg></button></div></td></tr>
+<tr data-record="{&quot;name&quot;: &quot;Email&quot;, &quot;category&quot;: &quot;Email&quot;, &quot;summary&quot;: &quot;Send email&quot;, &quot;delay&quot;: 1, &quot;active&quot;: true, &quot;id&quot;: &quot;email&quot;, &quot;created&quot;: &quot;04/01/2026, 09:03&quot;, &quot;updated&quot;: &quot;04/01/2026, 09:03&quot;}"><td class="first"><span class="name-cell"><span data-field="category" data-as="tile"><span class="activity__icon activity__icon--email"><svg class="icon"><use href="#i-mail"/></svg></span></span><a class="cell-title" href="#view/email" data-field="name" data-as="text">Email</a></span></td><td data-field="category" data-as="text">Email</td><td data-field="summary" data-as="text">Send email</td><td data-field="delay" data-as="due">in 1 day</td><td data-field="active" data-as="status"><span class="badge badge--success">Active</span></td><td class="last"><div class="row-actions"><button class="icon-btn icon-btn--row" type="button" title="View" data-view><svg class="icon"><use href="#i-eye"/></svg></button><button class="icon-btn icon-btn--row" type="button" title="Edit" data-edit><svg class="icon"><use href="#i-pencil"/></svg></button><button class="icon-btn icon-btn--row" type="button" title="Delete" data-delete><svg class="icon"><use href="#i-trash-2"/></svg></button></div></td></tr>
+<tr data-record="{&quot;name&quot;: &quot;To-Do&quot;, &quot;category&quot;: &quot;To-Do&quot;, &quot;summary&quot;: &quot;&quot;, &quot;delay&quot;: 3, &quot;active&quot;: true, &quot;id&quot;: &quot;to-do&quot;, &quot;created&quot;: &quot;04/01/2026, 09:04&quot;, &quot;updated&quot;: &quot;04/01/2026, 09:04&quot;}"><td class="first"><span class="name-cell"><span data-field="category" data-as="tile"><span class="activity__icon activity__icon--todo"><svg class="icon"><use href="#i-square-check"/></svg></span></span><a class="cell-title" href="#view/to-do" data-field="name" data-as="text">To-Do</a></span></td><td data-field="category" data-as="text">To-Do</td><td data-field="summary" data-as="text">—</td><td data-field="delay" data-as="due">in 3 days</td><td data-field="active" data-as="status"><span class="badge badge--success">Active</span></td><td class="last"><div class="row-actions"><button class="icon-btn icon-btn--row" type="button" title="View" data-view><svg class="icon"><use href="#i-eye"/></svg></button><button class="icon-btn icon-btn--row" type="button" title="Edit" data-edit><svg class="icon"><use href="#i-pencil"/></svg></button><button class="icon-btn icon-btn--row" type="button" title="Delete" data-delete><svg class="icon"><use href="#i-trash-2"/></svg></button></div></td></tr>
+<tr data-record="{&quot;name&quot;: &quot;Product Demo&quot;, &quot;category&quot;: &quot;Meeting&quot;, &quot;summary&quot;: &quot;Product demo for the customer team&quot;, &quot;delay&quot;: 7, &quot;active&quot;: true, &quot;id&quot;: &quot;product-demo&quot;, &quot;created&quot;: &quot;15/02/2026, 14:21&quot;, &quot;updated&quot;: &quot;10/05/2026, 11:37&quot;}"><td class="first"><span class="name-cell"><span data-field="category" data-as="tile"><span class="activity__icon activity__icon--meeting"><svg class="icon"><use href="#i-calendar"/></svg></span></span><a class="cell-title" href="#view/product-demo" data-field="name" data-as="text">Product Demo</a></span></td><td data-field="category" data-as="text">Meeting</td><td data-field="summary" data-as="text">Product demo for the customer team</td><td data-field="delay" data-as="due">in 7 days</td><td data-field="active" data-as="status"><span class="badge badge--success">Active</span></td><td class="last"><div class="row-actions"><button class="icon-btn icon-btn--row" type="button" title="View" data-view><svg class="icon"><use href="#i-eye"/></svg></button><button class="icon-btn icon-btn--row" type="button" title="Edit" data-edit><svg class="icon"><use href="#i-pencil"/></svg></button><button class="icon-btn icon-btn--row" type="button" title="Delete" data-delete><svg class="icon"><use href="#i-trash-2"/></svg></button></div></td></tr>
+<tr data-record="{&quot;name&quot;: &quot;Upload Signed Contract&quot;, &quot;category&quot;: &quot;Upload document&quot;, &quot;summary&quot;: &quot;Upload the signed contract&quot;, &quot;delay&quot;: 3, &quot;active&quot;: true, &quot;id&quot;: &quot;upload-signed-contract&quot;, &quot;created&quot;: &quot;09/03/2026, 15:30&quot;, &quot;updated&quot;: &quot;09/03/2026, 15:30&quot;}"><td class="first"><span class="name-cell"><span data-field="category" data-as="tile"><span class="activity__icon activity__icon--upload"><svg class="icon"><use href="#i-upload"/></svg></span></span><a class="cell-title" href="#view/upload-signed-contract" data-field="name" data-as="text">Upload Signed Contract</a></span></td><td data-field="category" data-as="text">Upload document</td><td data-field="summary" data-as="text">Upload the signed contract</td><td data-field="delay" data-as="due">in 3 days</td><td data-field="active" data-as="status"><span class="badge badge--success">Active</span></td><td class="last"><div class="row-actions"><button class="icon-btn icon-btn--row" type="button" title="View" data-view><svg class="icon"><use href="#i-eye"/></svg></button><button class="icon-btn icon-btn--row" type="button" title="Edit" data-edit><svg class="icon"><use href="#i-pencil"/></svg></button><button class="icon-btn icon-btn--row" type="button" title="Delete" data-delete><svg class="icon"><use href="#i-trash-2"/></svg></button></div></td></tr>
+<tr data-record="{&quot;name&quot;: &quot;Site Visit&quot;, &quot;category&quot;: &quot;Meeting&quot;, &quot;summary&quot;: &quot;Visit customer site&quot;, &quot;delay&quot;: 10, &quot;active&quot;: false, &quot;id&quot;: &quot;site-visit&quot;, &quot;created&quot;: &quot;15/02/2026, 14:25&quot;, &quot;updated&quot;: &quot;30/09/2026, 16:58&quot;}" class="is-archived"><td class="first"><span class="name-cell"><span data-field="category" data-as="tile"><span class="activity__icon activity__icon--meeting"><svg class="icon"><use href="#i-calendar"/></svg></span></span><a class="cell-title" href="#view/site-visit" data-field="name" data-as="text">Site Visit</a></span></td><td data-field="category" data-as="text">Meeting</td><td data-field="summary" data-as="text">Visit customer site</td><td data-field="delay" data-as="due">in 10 days</td><td data-field="active" data-as="status"><span class="badge badge--neutral">Archived</span></td><td class="last"><div class="row-actions"><button class="icon-btn icon-btn--row" type="button" title="View" data-view><svg class="icon"><use href="#i-eye"/></svg></button><button class="icon-btn icon-btn--row" type="button" title="Edit" data-edit><svg class="icon"><use href="#i-pencil"/></svg></button><button class="icon-btn icon-btn--row" type="button" title="Delete" data-delete><svg class="icon"><use href="#i-trash-2"/></svg></button></div></td></tr>
               </tbody>
             </table>
           </div>
@@ -289,7 +294,42 @@
             </div>
           </div>
         </section>
+      </div></div>
+      <!-- Record view: full screen, read-only. Address: #view/<id> -->
+      <div class="screen" data-record-view hidden>
+        <div class="page-header">
+          <div class="page-header__text">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <a href="index.html">CRM</a>
+              <svg class="icon"><use href="#i-chevron-right"/></svg>
+              <span class="cell-muted">Configuration</span>
+              <svg class="icon"><use href="#i-chevron-right"/></svg>
+              <a class="cell-muted" href="#">Activity Types</a>
+              <svg class="icon"><use href="#i-chevron-right"/></svg>
+              <span data-field="name" data-as="text"></span>
+            </nav>
+            <h1 class="page-header__title" data-field="name" data-as="text" tabindex="-1"></h1>
+            <p class="page-header__desc">The kinds of follow-ups salespeople plan on leads and opportunities.</p>
+          </div>
+          <div class="page-header__actions">
+            <button class="btn btn--secondary btn--toolbar" type="button" data-view-edit><svg class="icon"><use href="#i-pencil"/></svg> Edit</button>
+            <button class="btn btn--secondary btn--toolbar btn--delete" type="button" data-view-delete><svg class="icon"><use href="#i-trash-2"/></svg> Delete</button>
+          </div>
+        </div>
+        <div class="page-body">
+          <div class="detail-layout">
+            <section class="card detail-card">
+              <h2 class="card__title">Details</h2>
+              <dl class="detail-grid"><div class="detail"><dt>Name</dt><dd><span data-field="name" data-as="text"></span></dd></div><div class="detail"><dt>Category</dt><dd><span data-field="category" data-as="category"></span></dd></div><div class="detail"><dt>Default summary</dt><dd><span data-field="summary" data-as="text"></span></dd></div><div class="detail"><dt>Default due</dt><dd><span data-field="delay" data-as="due"></span></dd></div><div class="detail"><dt>Status</dt><dd><span data-field="active" data-as="status"></span></dd></div></dl>
+            </section>
+            <section class="card detail-card">
+              <h2 class="card__title">Audit</h2>
+              <dl class="detail-grid detail-grid--single"><div class="detail"><dt>Created</dt><dd><span data-field="created" data-as="text"></span></dd></div><div class="detail"><dt>Updated</dt><dd><span data-field="updated" data-as="text"></span></dd></div></dl>
+            </section>
+          </div>
+        </div>
       </div>
+
     </main>
   </div>
 </div>
@@ -309,7 +349,7 @@
     </div>
     <div class="drawer__body">
       <div class="form-grid">
-        <div class="form-field form-field--full"><label class="field-label" for="f-name">Name <span class="req">*</span></label><input class="input" id="f-name" type="text" name="name" placeholder="e.g. Product Demo" required></div><div class="form-field form-field--full"><label class="field-label">Category</label><div class="segmented" role="radiogroup"><label><input type="radio" name="category" value="Call"><span><svg class="icon icon--sm"><use href="#i-phone"/></svg>Call</span></label><label><input type="radio" name="category" value="Meeting"><span><svg class="icon icon--sm"><use href="#i-calendar"/></svg>Meeting</span></label><label><input type="radio" name="category" value="Email"><span><svg class="icon icon--sm"><use href="#i-mail"/></svg>Email</span></label><label><input type="radio" name="category" value="To-Do" data-default-checked checked><span><svg class="icon icon--sm"><use href="#i-square-check"/></svg>To-Do</span></label><label><input type="radio" name="category" value="Upload document"><span><svg class="icon icon--sm"><use href="#i-upload"/></svg>Upload document</span></label></div><p class="field-help">Sets the icon and how the activity behaves (e.g. Upload document asks for a file).</p></div><div class="form-field form-field--full"><label class="field-label" for="f-summary">Default summary</label><input class="input" id="f-summary" type="text" name="summary" placeholder="e.g. Follow-up call"><p class="field-help">Pre-filled when someone plans this activity; they can change it.</p></div><div class="form-field"><label class="field-label" for="f-delay">Default due</label><div class="input-affix"><span class="input-affix__text input-affix__text--pre">in</span><input class="input input--pre input--post" id="f-delay" type="number" min="0" name="delay" placeholder="0"><span class="input-affix__text input-affix__text--post">days</span></div><p class="field-help">After the day it is planned.</p></div><div class="form-field form-field--full"><label class="check"><input type="checkbox" name="active" data-default-checked checked><span><span class="check__label">Active</span><span class="check__help">Inactive types cannot be chosen for new activities.</span></span></label></div>
+        <div class="form-field form-field--full"><label class="field-label" for="f-name">Name <span class="req">*</span></label><input class="input" id="f-name" type="text" name="name" placeholder="e.g. Product Demo" required></div><div class="form-field form-field--full"><label class="field-label">Category</label><div class="segmented" role="radiogroup"><label><input type="radio" name="category" value="Call"><span><svg class="icon icon--sm"><use href="#i-phone"/></svg>Call</span></label><label><input type="radio" name="category" value="Meeting"><span><svg class="icon icon--sm"><use href="#i-calendar"/></svg>Meeting</span></label><label><input type="radio" name="category" value="Email"><span><svg class="icon icon--sm"><use href="#i-mail"/></svg>Email</span></label><label><input type="radio" name="category" value="To-Do" data-default-checked checked><span><svg class="icon icon--sm"><use href="#i-square-check"/></svg>To-Do</span></label><label><input type="radio" name="category" value="Upload document"><span><svg class="icon icon--sm"><use href="#i-upload"/></svg>Upload document</span></label></div><p class="field-help">Sets the icon and how the activity behaves (e.g. Upload document asks for a file).</p></div><div class="form-field form-field--full"><label class="field-label" for="f-summary">Default summary</label><input class="input" id="f-summary" type="text" name="summary" placeholder="e.g. Follow-up call"><p class="field-help">Pre-filled when someone plans this activity; they can change it.</p></div><div class="form-field"><label class="field-label" for="f-delay">Default due</label><div class="input-affix"><span class="input-affix__text input-affix__text--pre">in</span><input class="input input--pre input--post" id="f-delay" type="number" min="0" name="delay" placeholder="0"><span class="input-affix__text input-affix__text--post">days</span></div><p class="field-help">After the day it is planned.</p></div><div class="form-field form-field--full"><label class="check"><input type="checkbox" name="active" data-default-checked checked><span><span class="check__label">Active</span><span class="check__help">Archived types cannot be chosen for new activities.</span></span></label></div>
       </div>
     </div>
     <div class="drawer__footer">
@@ -344,6 +384,10 @@
   <button class="icon-btn icon-btn--sm" type="button" data-toast-close aria-label="Dismiss"><svg class="icon"><use href="#i-x"/></svg></button>
 </div>
 
+<script src="js/dashboard-data.js"></script>
+<script src="js/roles.js"></script>
+<script src="js/crm-pages.js"></script>
+<script src="js/crm.js"></script>
 <script src="js/layout.js"></script>
 </body>
 </html>

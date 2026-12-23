@@ -85,6 +85,11 @@
   <symbol id="i-chart-pie" viewBox="0 0 24 24"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></symbol>
   <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
   <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+  <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
 </svg>
 
 <div class="app">
@@ -102,7 +107,7 @@
       <label class="header-search" role="search">
         <svg class="icon"><use href="#i-search"/></svg>
         <span class="sr-only">Search CRM</span>
-        <input type="search" placeholder="Search leads, opportunities, contacts…">
+        <input type="search" placeholder="Search leads, opportunities, accounts…">
       </label>
     </div>
 
@@ -119,10 +124,10 @@
         </div>
       </div>
 
-      <a class="header-icon-btn" href="activities.html" title="My activities: 7 need attention">
+      <a class="header-icon-btn" href="activities.html" title="Activities" data-bell>
         <svg class="icon icon--lg"><use href="#i-bell"/></svg>
         <span class="header-icon-btn__count">7</span>
-        <span class="sr-only">Activities, 7</span>
+        <span class="sr-only">Activities</span>
       </a>
       <a class="header-icon-btn" href="#" title="Inbox">
         <svg class="icon icon--lg"><use href="#i-inbox"/></svg>
@@ -141,6 +146,16 @@
             <p class="dropdown__title">Ahmed Hassan</p>
             <p class="dropdown__meta">Corporate Sales · Account Manager</p>
           </div>
+          <div class="dropdown__sub" data-role-switch>
+            <button class="dropdown__item" type="button" role="menuitem" aria-haspopup="menu" aria-expanded="false" data-sub-toggle><svg class="icon"><use href="#i-arrow-right-left"/></svg> Change Role <svg class="icon icon--sm dropdown__hint"><use href="#i-chevron-right"/></svg></button>
+            <div class="dropdown__submenu" role="menu">
+              <a class="dropdown__item" role="menuitemradio" href="#" data-role-user="ahmed"><svg class="icon dropdown__check"><use href="#i-check"/></svg> Salesperson</a>
+              <a class="dropdown__item" role="menuitemradio" href="#" data-role-user="mona"><svg class="icon dropdown__check"><use href="#i-check"/></svg> Team Leader</a>
+              <a class="dropdown__item" role="menuitemradio" href="#" data-role-user="sherif"><svg class="icon dropdown__check"><use href="#i-check"/></svg> Sales Manager</a>
+              <a class="dropdown__item" role="menuitemradio" href="#" data-role-user="dina"><svg class="icon dropdown__check"><use href="#i-check"/></svg> CRM Administrator</a>
+            </div>
+          </div>
+          <div class="dropdown__divider"></div>
           <a class="dropdown__item" role="menuitem" href="#"><svg class="icon"><use href="#i-user"/></svg> My profile</a>
           <a class="dropdown__item" role="menuitem" href="#"><svg class="icon"><use href="#i-settings"/></svg> My settings</a>
           <a class="dropdown__item" role="menuitem" href="#"><svg class="icon"><use href="#i-inbox"/></svg> Inbox</a>
@@ -186,14 +201,14 @@
             <svg class="icon icon--sm side-nav__chevron"><use href="#i-chevron-right"/></svg>
           </button>
           <ul class="side-nav__children" id="grp-sales">
-            <li><a class="side-nav__child" href="pipeline.html">My Pipeline</a></li>
+            <li><a class="side-nav__child" href="pipeline.html">Pipeline</a></li>
             <li><a class="side-nav__child" href="opportunities.html">Opportunities</a></li>
             <li><a class="side-nav__child" href="leads.html">Leads</a></li>
             <li><a class="side-nav__child" href="accounts.html">Accounts</a></li>
-            <li><a class="side-nav__child" href="activities.html">My Activities</a></li>
+            <li><a class="side-nav__child" href="activities.html">Activities</a></li>
           </ul>
         </li>
-        <li>
+        <li hidden data-reporting>
           <button class="side-nav__group-btn" type="button" aria-expanded="false" aria-controls="grp-reporting">
             <svg class="icon icon--nav"><use href="#i-chart-column"/></svg>
             <span class="side-nav__group-label">Reporting</span>
@@ -211,7 +226,7 @@
             <li><a class="side-nav__child" href="report-sources.html">Lead Source Analysis</a></li>
           </ul>
         </li>
-        <li>
+        <li data-admin-only>
           <button class="side-nav__group-btn" type="button" aria-expanded="false" aria-controls="grp-config">
             <svg class="icon icon--nav"><use href="#i-settings"/></svg>
             <span class="side-nav__group-label">Configuration</span>
@@ -240,192 +255,55 @@
             <span>Dashboard</span>
           </nav>
           <h1 class="page-header__title">CRM Dashboard</h1>
-          <p class="page-header__desc">Good morning, Ahmed · Tuesday, 15 December 2026</p>
-        </div>
-        <div class="page-header__actions">
-          <div class="filter-field">
-            <label for="f-period">Period</label>
-            <span class="select-wrap">
-              <select id="f-period" class="select select--toolbar">
-                <option selected>This Month</option>
-                <option>This Quarter</option>
-                <option>This Year</option>
-              </select>
-              <svg class="icon"><use href="#i-chevron-down"/></svg>
-            </span>
-          </div>
-          <div class="filter-field">
-            <label for="f-team">Sales team</label>
-            <span class="select-wrap">
-              <select id="f-team" class="select select--toolbar">
-                <option selected>All Teams</option>
-                <option>Corporate Sales</option>
-                <option>SME Sales</option>
-                <option>Government Sales</option>
-              </select>
-              <svg class="icon"><use href="#i-chevron-down"/></svg>
-            </span>
-          </div>
+          <p class="page-header__desc" id="dash-greeting">Good morning, Ahmed · Tuesday, 15 December 2026</p>
         </div>
       </div>
 
+      <!-- ============ Filters: every figure of the page follows them ============ -->
+      <div class="dash-filters" role="group" aria-label="Dashboard filters">
+        <div class="filter-field"><label for="f-period">Period</label>
+          <span class="select-wrap"><select id="f-period" class="select select--toolbar"><option value="month">This Month</option><option value="lastmonth">Last Month</option><option value="quarter">This Quarter</option><option value="lastquarter">Last Quarter</option><option value="year">This Year</option><option value="lastyear">Last Year</option></select><svg class="icon"><use href="#i-chevron-down"/></svg></span></div>
+        <div class="filter-field" data-show-field><label for="f-show">Show</label>
+          <span class="select-wrap"><select id="f-show" class="select select--toolbar"><option value="my">My records</option><option value="team">My team</option><option value="all">All teams</option><optgroup label="One team"><option>Corporate Sales</option><option>SME Sales</option><option>Government Sales</option></optgroup></select><svg class="icon"><use href="#i-chevron-down"/></svg></span></div>
+        <div class="filter-field"><label for="combo-person">Salesperson</label>
+          <div class="combobox combobox--bar" data-combobox="person" data-label="Salesperson" data-value="">
+            <div class="input-icon"><svg class="icon"><use href="#i-search"/></svg><input class="input" id="combo-person" type="text" role="combobox" autocomplete="off" aria-expanded="false" aria-autocomplete="list" aria-controls="combo-person-list" placeholder="All salespersons">
+              <button class="combobox__clear" type="button" aria-label="Clear salesperson" hidden><svg class="icon icon--sm"><use href="#i-x"/></svg></button></div>
+            <ul class="combobox__list" id="combo-person-list" role="listbox" aria-label="Salesperson" hidden><li class="combobox__none" data-none hidden>No match</li></ul>
+          </div></div>
+        <div class="filter-field"><label for="combo-industry">Industry</label>
+          <div class="combobox combobox--bar" data-combobox="industry" data-label="Industry" data-value="">
+            <div class="input-icon"><svg class="icon"><use href="#i-search"/></svg><input class="input" id="combo-industry" type="text" role="combobox" autocomplete="off" aria-expanded="false" aria-autocomplete="list" aria-controls="combo-industry-list" placeholder="All industries">
+              <button class="combobox__clear" type="button" aria-label="Clear industry" hidden><svg class="icon icon--sm"><use href="#i-x"/></svg></button></div>
+            <ul class="combobox__list" id="combo-industry-list" role="listbox" aria-label="Industry" hidden><li class="combobox__none" data-none hidden>No match</li></ul>
+          </div></div>
+        <button class="btn btn--link btn--sm" type="button" id="dash-clear" hidden>Clear filters</button>
+      </div>
+
+      <!-- The figures are filled in by js/dashboard.js -->
       <div class="page-body">
         <div class="dash">
 
           <!-- ============ Row 1: KPI cards ============ -->
-          <section class="dash-row dash-row--kpi" aria-label="Key figures">
-            <article class="stat">
-              <div class="stat__head">
-                <span class="stat__icon"><svg class="icon"><use href="#i-target"/></svg></span>
-                <span class="stat__label">Open Opportunities</span>
-              </div>
-              <div class="stat__value-row"><span class="stat__value">128</span></div>
-              <p class="stat__delta"><span class="delta delta--good"><svg class="icon icon--xs"><use href="#i-trending-up"/></svg>12%</span><span class="stat__delta-label">vs last month</span></p>
-            </article>
-
-            <article class="stat">
-              <div class="stat__head">
-                <span class="stat__icon"><svg class="icon"><use href="#i-wallet"/></svg></span>
-                <span class="stat__label">Pipeline Value (EGP)</span>
-              </div>
-              <div class="stat__value-row"><span class="stat__value">14,750,000</span></div>
-              <p class="stat__delta"><span class="delta delta--good"><svg class="icon icon--xs"><use href="#i-trending-up"/></svg>8%</span><span class="stat__delta-label">vs last month</span></p>
-            </article>
-
-            <article class="stat">
-              <div class="stat__head">
-                <span class="stat__icon"><svg class="icon"><use href="#i-coins"/></svg></span>
-                <span class="stat__label" title="Expected revenue, weighted by probability">Expected Revenue (EGP)</span>
-              </div>
-              <div class="stat__value-row"><span class="stat__value">6,320,000</span></div>
-              <p class="stat__delta"><span class="delta delta--good"><svg class="icon icon--xs"><use href="#i-trending-up"/></svg>5%</span><span class="stat__delta-label">weighted</span></p>
-            </article>
-
-            <article class="stat">
-              <div class="stat__head">
-                <span class="stat__icon"><svg class="icon"><use href="#i-trophy"/></svg></span>
-                <span class="stat__label">Won This Month</span>
-              </div>
-              <div class="stat__value-row">
-                <span class="stat__value">23 <span class="stat__unit">deals</span></span>
-              </div>
-              <p class="stat__delta"><span class="delta delta--good"><svg class="icon icon--xs"><use href="#i-trending-up"/></svg>18%</span><span class="stat__delta-label">EGP 3,180,000</span></p>
-            </article>
-
-            <article class="stat">
-              <div class="stat__head">
-                <span class="stat__icon"><svg class="icon"><use href="#i-percent"/></svg></span>
-                <span class="stat__label">Win Rate</span>
-              </div>
-              <div class="stat__value-row"><span class="stat__value">34%</span></div>
-              <p class="stat__delta"><span class="delta delta--bad"><svg class="icon icon--xs"><use href="#i-trending-down"/></svg>2%</span><span class="stat__delta-label">vs last month</span></p>
-            </article>
-
-            <article class="stat">
-              <div class="stat__head">
-                <span class="stat__icon stat__icon--danger"><svg class="icon"><use href="#i-clock"/></svg></span>
-                <span class="stat__label">Overdue Activities</span>
-              </div>
-              <div class="stat__value-row"><span class="stat__value stat__value--danger">9</span></div>
-              <p class="stat__delta"><span class="delta delta--bad"><svg class="icon icon--xs"><use href="#i-trending-up"/></svg>3</span><span class="stat__delta-label">since last week</span></p>
-            </article>
-          </section>
+          <section class="dash-row dash-row--kpi" id="dash-cards" aria-label="Key figures"></section>
 
           <!-- ============ Row 2: Pipeline by stage + Monthly revenue ============ -->
           <section class="dash-row dash-row--2">
             <article class="card">
               <header class="card__header">
-                <div class="card__heading">
-                  <h2 class="card__title">Pipeline by Stage</h2>
-                  <p class="card__subtitle">Opportunities and value per stage · EGP</p>
-                </div>
-                <a class="link" href="report-pipeline.html">Details <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a>
+                <div class="card__heading"><h2 class="card__title">Pipeline by Stage</h2><p class="card__subtitle">Open opportunities as of today · EGP</p></div>
+                
               </header>
-              <div class="card__body">
-                <div class="stage-bars">
-                  <div class="stage-bar">
-                    <span class="stage-bar__name"><span class="dot bg-stage-lead"></span>Lead</span>
-                    <div class="stage-bar__track"><span class="stage-bar__fill bg-stage-lead" style="width:73.8%">50</span></div>
-                    <div class="stage-bar__figures"><span class="stage-bar__value">EGP 3,100,000</span><span class="stage-bar__count">50 opportunities</span></div>
-                  </div>
-                  <div class="stage-bar">
-                    <span class="stage-bar__name"><span class="dot bg-stage-qualified"></span>Qualified</span>
-                    <div class="stage-bar__track"><span class="stage-bar__fill bg-stage-qualified" style="width:91.7%">35</span></div>
-                    <div class="stage-bar__figures"><span class="stage-bar__value">EGP 3,850,000</span><span class="stage-bar__count">35 opportunities</span></div>
-                  </div>
-                  <div class="stage-bar">
-                    <span class="stage-bar__name"><span class="dot bg-stage-proposal"></span>Proposal</span>
-                    <div class="stage-bar__track"><span class="stage-bar__fill bg-stage-proposal" style="width:100%">28</span></div>
-                    <div class="stage-bar__figures"><span class="stage-bar__value">EGP 4,200,000</span><span class="stage-bar__count">28 opportunities</span></div>
-                  </div>
-                  <div class="stage-bar">
-                    <span class="stage-bar__name"><span class="dot bg-stage-negotiation"></span>Negotiation</span>
-                    <div class="stage-bar__track"><span class="stage-bar__fill bg-stage-negotiation" style="width:85.7%">15</span></div>
-                    <div class="stage-bar__figures"><span class="stage-bar__value">EGP 3,600,000</span><span class="stage-bar__count">15 opportunities</span></div>
-                  </div>
-                  <div class="stage-bar">
-                    <span class="stage-bar__name"><span class="dot bg-stage-won"></span>Won</span>
-                    <div class="stage-bar__track"><span class="stage-bar__fill bg-stage-won" style="width:75.7%">23</span></div>
-                    <div class="stage-bar__figures"><span class="stage-bar__value">EGP 3,180,000</span><span class="stage-bar__count">23 won this month</span></div>
-                  </div>
-                </div>
-              </div>
-              <footer class="card__footer">
-                <span>Open pipeline: <strong>128</strong> opportunities</span>
-                <span>Total open value: <strong>EGP 14,750,000</strong></span>
-              </footer>
+              <div class="card__body"><div class="stage-bars" id="dash-stages"></div></div>
+              <footer class="card__footer" id="dash-stages-foot"></footer>
             </article>
-
             <article class="card">
               <header class="card__header">
-                <div class="card__heading">
-                  <h2 class="card__title">Monthly Revenue: Won vs. Expected</h2>
-                  <p class="card__subtitle">Last 6 months · EGP millions</p>
-                </div>
-                <div class="legend">
-                  <span class="legend__item"><span class="legend__swatch bg-chart-1"></span>Won</span>
-                  <span class="legend__item"><span class="legend__swatch bg-chart-3"></span>Expected</span>
-                </div>
+                <div class="card__heading"><h2 class="card__title" id="dash-revenue-title"></h2><p class="card__subtitle" id="dash-revenue-sub"></p></div>
+                <div class="legend"><span class="legend__item"><span class="legend__swatch bg-chart-1"></span>Won</span><span class="legend__item" id="dash-revenue-target"><span class="legend__swatch legend__swatch--line"></span>Monthly target</span></div>
               </header>
-              <div class="card__body">
-                <svg class="column-chart" viewBox="0 0 600 236" role="img" aria-label="Won versus expected revenue, July to December 2026">
-                  <!-- grid: 1M = 48 units, baseline y=208 -->
-                  <line class="grid" x1="48" x2="592" y1="208" y2="208"/>
-                  <line class="grid" x1="48" x2="592" y1="160" y2="160"/>
-                  <line class="grid" x1="48" x2="592" y1="112" y2="112"/>
-                  <line class="grid" x1="48" x2="592" y1="64" y2="64"/>
-                  <line class="grid" x1="48" x2="592" y1="16" y2="16"/>
-                  <text class="axis-label" x="40" y="211" text-anchor="end">0</text>
-                  <text class="axis-label" x="40" y="163" text-anchor="end">1M</text>
-                  <text class="axis-label" x="40" y="115" text-anchor="end">2M</text>
-                  <text class="axis-label" x="40" y="67" text-anchor="end">3M</text>
-                  <text class="axis-label" x="40" y="19" text-anchor="end">4M</text>
-
-                  <rect class="bar fill-chart-1" x="69"  y="107.2" width="22" height="100.8"><title>Jul: Won EGP 2,100,000</title></rect>
-                  <rect class="bar fill-chart-3" x="95"  y="83.2"  width="22" height="124.8"><title>Jul: Expected EGP 2,600,000</title></rect>
-                  <rect class="bar fill-chart-1" x="159" y="90.4"  width="22" height="117.6"><title>Aug: Won EGP 2,450,000</title></rect>
-                  <rect class="bar fill-chart-3" x="185" y="73.6"  width="22" height="134.4"><title>Aug: Expected EGP 2,800,000</title></rect>
-                  <rect class="bar fill-chart-1" x="249" y="116.8" width="22" height="91.2" ><title>Sep: Won EGP 1,900,000</title></rect>
-                  <rect class="bar fill-chart-3" x="275" y="78.4"  width="22" height="129.6"><title>Sep: Expected EGP 2,700,000</title></rect>
-                  <rect class="bar fill-chart-1" x="339" y="76"    width="22" height="132"  ><title>Oct: Won EGP 2,750,000</title></rect>
-                  <rect class="bar fill-chart-3" x="365" y="64"    width="22" height="144"  ><title>Oct: Expected EGP 3,000,000</title></rect>
-                  <rect class="bar fill-chart-1" x="429" y="79.36" width="22" height="128.64"><title>Nov: Won EGP 2,680,000</title></rect>
-                  <rect class="bar fill-chart-3" x="455" y="59.2"  width="22" height="148.8"><title>Nov: Expected EGP 3,100,000</title></rect>
-                  <rect class="bar fill-chart-1" x="519" y="55.36" width="22" height="152.64"><title>Dec: Won EGP 3,180,000</title></rect>
-                  <rect class="bar fill-chart-3" x="545" y="44.8"  width="22" height="163.2"><title>Dec: Expected EGP 3,400,000</title></rect>
-
-                  <text class="axis-label" x="93"  y="228" text-anchor="middle">Jul</text>
-                  <text class="axis-label" x="183" y="228" text-anchor="middle">Aug</text>
-                  <text class="axis-label" x="273" y="228" text-anchor="middle">Sep</text>
-                  <text class="axis-label" x="363" y="228" text-anchor="middle">Oct</text>
-                  <text class="axis-label" x="453" y="228" text-anchor="middle">Nov</text>
-                  <text class="axis-label" x="543" y="228" text-anchor="middle">Dec</text>
-                </svg>
-              </div>
-              <footer class="card__footer">
-                <span>6-month won: <strong>EGP 15,060,000</strong></span>
-                <span>Attainment vs. expected: <strong>85%</strong></span>
-              </footer>
+              <div class="card__body" id="dash-revenue"></div>
+              <footer class="card__footer" id="dash-revenue-foot"></footer>
             </article>
           </section>
 
@@ -433,385 +311,64 @@
           <section class="card dash-tabs-card">
             <div class="tabs tabs--inset" role="tablist" aria-label="Lists" data-tabs>
               <button class="tab is-active" type="button" role="tab" aria-selected="true" aria-controls="dash-outcomes"><svg class="icon"><use href="#i-chart-column"/></svg> Won / Lost &amp; Lead Sources</button>
-              <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="dash-activities"><svg class="icon"><use href="#i-clock"/></svg> My Activities <span class="count-pill count-pill--danger" title="Overdue activities">9</span></button>
+              <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="dash-attention"><svg class="icon"><use href="#i-triangle-alert"/></svg> Needs Attention <span class="count-pill count-pill--danger" id="dash-attention-count"></span></button>
+              <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="dash-activities"><svg class="icon"><use href="#i-clock"/></svg> <span id="dash-act-name">My Activities</span> <span class="count-pill count-pill--danger" title="Overdue activities" data-act-count="overdue"></span></button>
               <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="dash-opps"><svg class="icon"><use href="#i-target"/></svg> Top Opportunities</button>
-              <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="dash-leaderboard"><svg class="icon"><use href="#i-trophy"/></svg> Salesperson Leaderboard</button>
+              <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="dash-leaderboard" data-leaderboard-tab><svg class="icon"><use href="#i-trophy"/></svg> Salesperson Leaderboard</button>
             </div>
 
-            <!-- Tab 1: Won / Lost, loss reasons, lead sources -->
             <div class="tab-panel" id="dash-outcomes" role="tabpanel">
-              <div class="panel-bar"><p class="card__subtitle">How this month’s opportunities closed, why deals were lost, and where new leads came from</p></div>
+              <div class="panel-bar"><p class="card__subtitle" id="dash-outcomes-note"></p></div>
               <div class="panel-grid">
-            <article class="panel-cell">
-              <header class="card__header">
-                <div class="card__heading">
-                  <h2 class="card__title">Won vs. Lost</h2>
-                  <p class="card__subtitle">Closed opportunities this month</p>
-                </div>
-              </header>
-              <div class="card__body donut-host">
-                <div class="donut">
-                  <div class="donut__chart">
-                    <svg viewBox="0 0 128 128" role="img" aria-label="Won 23, Lost 45">
-                      <circle class="donut__track" cx="64" cy="64" r="52"/>
-                      <circle class="donut__seg stroke-success" cx="64" cy="64" r="52" stroke-dasharray="108.51 218.22" stroke-dashoffset="0"><title>Won: 23 (33.8%)</title></circle>
-                      <circle class="donut__seg stroke-danger" cx="64" cy="64" r="52" stroke-dasharray="214.22 112.51" stroke-dashoffset="-110.51"><title>Lost: 45 (66.2%)</title></circle>
-                    </svg>
-                    <div class="donut__center"><span class="donut__total">68</span><span class="donut__caption">closed</span></div>
-                  </div>
-                  <ul class="donut__legend">
-                    <li class="donut__row"><span class="dot bg-success"></span><span class="donut__label">Won</span><span class="donut__value">23</span><span class="donut__share">33.8%</span></li>
-                    <li class="donut__row"><span class="dot bg-danger"></span><span class="donut__label">Lost</span><span class="donut__value">45</span><span class="donut__share">66.2%</span></li>
-                  </ul>
-                </div>
-              </div>
-              <footer class="card__footer">
-                <span>Win rate <strong>34%</strong></span>
-                <a class="link" href="report-won-lost.html">Analysis <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a>
-              </footer>
-            </article>
-
-            <article class="panel-cell">
-              <header class="card__header">
-                <div class="card__heading">
-                  <h2 class="card__title">Top Loss Reasons</h2>
-                  <p class="card__subtitle">45 lost opportunities this month</p>
-                </div>
-              </header>
-              <div class="card__body">
-                <ul class="bar-list">
-                  <li class="bar-list__row">
-                    <div class="bar-list__meta"><span class="bar-list__label">Price too high <span class="bar-list__hint">· 31%</span></span><span class="bar-list__value">14</span></div>
-                    <div class="bar-list__track"><span class="bar-list__fill bg-chart-2" style="width:100%"></span></div>
-                  </li>
-                  <li class="bar-list__row">
-                    <div class="bar-list__meta"><span class="bar-list__label">Chose competitor <span class="bar-list__hint">· 24%</span></span><span class="bar-list__value">11</span></div>
-                    <div class="bar-list__track"><span class="bar-list__fill bg-chart-2" style="width:78.6%"></span></div>
-                  </li>
-                  <li class="bar-list__row">
-                    <div class="bar-list__meta"><span class="bar-list__label">No budget <span class="bar-list__hint">· 20%</span></span><span class="bar-list__value">9</span></div>
-                    <div class="bar-list__track"><span class="bar-list__fill bg-chart-2" style="width:64.3%"></span></div>
-                  </li>
-                  <li class="bar-list__row">
-                    <div class="bar-list__meta"><span class="bar-list__label">No response <span class="bar-list__hint">· 16%</span></span><span class="bar-list__value">7</span></div>
-                    <div class="bar-list__track"><span class="bar-list__fill bg-chart-2" style="width:50%"></span></div>
-                  </li>
-                  <li class="bar-list__row">
-                    <div class="bar-list__meta"><span class="bar-list__label">Requirements not met <span class="bar-list__hint">· 9%</span></span><span class="bar-list__value">4</span></div>
-                    <div class="bar-list__track"><span class="bar-list__fill bg-chart-2" style="width:28.6%"></span></div>
-                  </li>
-                </ul>
-              </div>
-              <footer class="card__footer">
-                <span>Lost value: <strong>EGP 5,940,000</strong></span>
-                <a class="link" href="report-loss-reasons.html">Analysis <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a>
-              </footer>
-            </article>
-
-            <article class="panel-cell">
-              <header class="card__header">
-                <div class="card__heading">
-                  <h2 class="card__title">Leads by Source</h2>
-                  <p class="card__subtitle">186 new leads this month</p>
-                </div>
-              </header>
-              <div class="card__body donut-host">
-                <div class="donut">
-                  <div class="donut__chart">
-                    <svg viewBox="0 0 128 128" role="img" aria-label="Leads by source">
-                      <circle class="donut__track" cx="64" cy="64" r="52"/>
-                      <circle class="donut__seg stroke-chart-1" cx="64" cy="64" r="52" stroke-dasharray="99.88 226.84" stroke-dashoffset="0"><title>Website: 58</title></circle>
-                      <circle class="donut__seg stroke-chart-2" cx="64" cy="64" r="52" stroke-dasharray="70.02 256.71" stroke-dashoffset="-101.88"><title>Referral: 41</title></circle>
-                      <circle class="donut__seg stroke-chart-3" cx="64" cy="64" r="52" stroke-dasharray="54.21 272.51" stroke-dashoffset="-173.9"><title>Email Campaign: 32</title></circle>
-                      <circle class="donut__seg stroke-chart-4" cx="64" cy="64" r="52" stroke-dasharray="40.16 286.57" stroke-dashoffset="-230.11"><title>Social Media: 24</title></circle>
-                      <circle class="donut__seg stroke-chart-5" cx="64" cy="64" r="52" stroke-dasharray="29.62 297.11" stroke-dashoffset="-272.27"><title>Phone Call: 18</title></circle>
-                      <circle class="donut__seg stroke-chart-6" cx="64" cy="64" r="52" stroke-dasharray="20.84 305.89" stroke-dashoffset="-303.89"><title>Exhibition: 13</title></circle>
-                    </svg>
-                    <div class="donut__center"><span class="donut__total">186</span><span class="donut__caption">leads</span></div>
-                  </div>
-                  <ul class="donut__legend">
-                    <li class="donut__row"><span class="dot bg-chart-1"></span><span class="donut__label">Website</span><span class="donut__value">58</span><span class="donut__share">31.2%</span></li>
-                    <li class="donut__row"><span class="dot bg-chart-2"></span><span class="donut__label">Referral</span><span class="donut__value">41</span><span class="donut__share">22.0%</span></li>
-                    <li class="donut__row"><span class="dot bg-chart-3"></span><span class="donut__label">Email Campaign</span><span class="donut__value">32</span><span class="donut__share">17.2%</span></li>
-                    <li class="donut__row"><span class="dot bg-chart-4"></span><span class="donut__label">Social Media</span><span class="donut__value">24</span><span class="donut__share">12.9%</span></li>
-                    <li class="donut__row"><span class="dot bg-chart-5"></span><span class="donut__label">Phone Call</span><span class="donut__value">18</span><span class="donut__share">9.7%</span></li>
-                    <li class="donut__row"><span class="dot bg-chart-6"></span><span class="donut__label">Exhibition</span><span class="donut__value">13</span><span class="donut__share">7.0%</span></li>
-                  </ul>
-                </div>
-              </div>
-            </article>
+                <article class="panel-cell">
+                  <header class="card__header"><div class="card__heading"><h2 class="card__title">Won vs. Lost</h2><p class="card__subtitle" id="dash-wonlost-sub"></p></div></header>
+                  <div class="card__body donut-host" id="dash-wonlost"></div>
+                  <footer class="card__footer"><span id="dash-wonlost-foot"></span></footer>
+                </article>
+                <article class="panel-cell">
+                  <header class="card__header"><div class="card__heading"><h2 class="card__title">Top Loss Reasons</h2><p class="card__subtitle" id="dash-reasons-sub"></p></div></header>
+                  <div class="card__body" id="dash-reasons"></div>
+                  <footer class="card__footer"><span id="dash-reasons-foot"></span></footer>
+                </article>
+                <article class="panel-cell">
+                  <header class="card__header"><div class="card__heading"><h2 class="card__title">Leads by Source</h2><p class="card__subtitle" id="dash-sources-sub"></p></div></header>
+                  <div class="card__body donut-host" id="dash-sources"></div>
+                  <footer class="card__footer"><span id="dash-sources-foot"></span></footer>
+                </article>
               </div>
             </div>
 
-            <!-- Tab 2: My activities -->
+            <div class="tab-panel" id="dash-attention" role="tabpanel" hidden>
+              <div class="panel-bar"><p class="card__subtitle">Open opportunities whose closing date has passed, or that have no next activity · highest value first</p></div>
+              <div class="table-wrap" id="dash-attention-table"></div>
+              <footer class="card__footer" id="dash-attention-foot"></footer>
+            </div>
+
             <div class="tab-panel" id="dash-activities" role="tabpanel" hidden>
               <div class="panel-bar">
-                <p class="card__subtitle">Calls, meetings, emails and to-dos assigned to you</p>
+                <p class="card__subtitle" id="dash-act-note"></p>
                 <div class="subtabs" role="tablist" aria-label="Activity filter" data-tabs>
-                <button class="tab is-active" type="button" role="tab" aria-selected="true" aria-controls="act-overdue">Overdue <span class="count-pill count-pill--danger">9</span></button>
-                <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="act-today">Today <span class="count-pill">5</span></button>
-                <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="act-upcoming">Upcoming <span class="count-pill">14</span></button>
+                  <button class="tab is-active" type="button" role="tab" aria-selected="true" aria-controls="act-overdue">Overdue <span class="count-pill count-pill--danger" data-act-count="overdue"></span></button>
+                  <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="act-today">Today <span class="count-pill" data-act-count="today"></span></button>
+                  <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="act-upcoming">Upcoming <span class="count-pill" data-act-count="upcoming"></span></button>
+                </div>
               </div>
-              </div>
-              <ul class="activity-list tab-panel" id="act-overdue" role="tabpanel">
-                <li class="activity">
-                  <span class="activity__icon activity__icon--call" title="Call"><svg class="icon"><use href="#i-phone"/></svg></span>
-                  <div class="activity__main"><p class="activity__summary">Follow up on revised pricing</p><p class="activity__related"><a href="opportunities.html">Core Banking Upgrade</a> · National Bank of Egypt</p></div>
-                  <span class="activity__due activity__due--overdue"><svg class="icon icon--xs"><use href="#i-clock"/></svg>10 Dec 2026</span>
-                  <button class="btn-done" type="button" data-mark-done><svg class="icon icon--sm"><use href="#i-check"/></svg> Mark done</button>
-                </li>
-                <li class="activity">
-                  <span class="activity__icon activity__icon--meeting" title="Meeting"><svg class="icon"><use href="#i-calendar"/></svg></span>
-                  <div class="activity__main"><p class="activity__summary">Technical workshop with IT team</p><p class="activity__related"><a href="opportunities.html">Data Center Migration</a> · Housing and Development Bank</p></div>
-                  <span class="activity__due activity__due--overdue"><svg class="icon icon--xs"><use href="#i-clock"/></svg>11 Dec 2026</span>
-                  <button class="btn-done" type="button" data-mark-done><svg class="icon icon--sm"><use href="#i-check"/></svg> Mark done</button>
-                </li>
-                <li class="activity">
-                  <span class="activity__icon activity__icon--email" title="Email"><svg class="icon"><use href="#i-mail"/></svg></span>
-                  <div class="activity__main"><p class="activity__summary">Send updated commercial proposal</p><p class="activity__related"><a href="opportunities.html">ERP Rollout – Phase 2</a> · Talaat Moustafa Group</p></div>
-                  <span class="activity__due activity__due--overdue"><svg class="icon icon--xs"><use href="#i-clock"/></svg>12 Dec 2026</span>
-                  <button class="btn-done" type="button" data-mark-done><svg class="icon icon--sm"><use href="#i-check"/></svg> Mark done</button>
-                </li>
-                <li class="activity">
-                  <span class="activity__icon activity__icon--todo" title="To-Do"><svg class="icon"><use href="#i-square-check"/></svg></span>
-                  <div class="activity__main"><p class="activity__summary">Prepare compliance checklist</p><p class="activity__related"><a href="opportunities.html">Fleet Tracking Platform</a> · Ministry of Transport</p></div>
-                  <span class="activity__due activity__due--overdue"><svg class="icon icon--xs"><use href="#i-clock"/></svg>12 Dec 2026</span>
-                  <button class="btn-done" type="button" data-mark-done><svg class="icon icon--sm"><use href="#i-check"/></svg> Mark done</button>
-                </li>
-                <li class="activity">
-                  <span class="activity__icon activity__icon--call" title="Call"><svg class="icon"><use href="#i-phone"/></svg></span>
-                  <div class="activity__main"><p class="activity__summary">Confirm budget approval</p><p class="activity__related"><a href="opportunities.html">Cybersecurity Assessment</a> · Banque Misr</p></div>
-                  <span class="activity__due activity__due--overdue"><svg class="icon icon--xs"><use href="#i-clock"/></svg>13 Dec 2026</span>
-                  <button class="btn-done" type="button" data-mark-done><svg class="icon icon--sm"><use href="#i-check"/></svg> Mark done</button>
-                </li>
-                <li class="activity">
-                  <span class="activity__icon activity__icon--email" title="Email"><svg class="icon"><use href="#i-mail"/></svg></span>
-                  <div class="activity__main"><p class="activity__summary">Share reference case studies</p><p class="activity__related"><a href="opportunities.html">HR Portal Licenses</a> · Orascom Construction</p></div>
-                  <span class="activity__due activity__due--overdue"><svg class="icon icon--xs"><use href="#i-clock"/></svg>14 Dec 2026</span>
-                  <button class="btn-done" type="button" data-mark-done><svg class="icon icon--sm"><use href="#i-check"/></svg> Mark done</button>
-                </li>
-              </ul>
-
-              <ul class="activity-list tab-panel" id="act-today" role="tabpanel" hidden>
-                <li class="activity">
-                  <span class="activity__icon activity__icon--meeting" title="Meeting"><svg class="icon"><use href="#i-calendar"/></svg></span>
-                  <div class="activity__main"><p class="activity__summary">Contract review with legal</p><p class="activity__related"><a href="opportunities.html">Core Banking Upgrade</a> · National Bank of Egypt</p></div>
-                  <span class="activity__due activity__due--today"><svg class="icon icon--xs"><use href="#i-clock"/></svg>Today, 10:00 AM</span>
-                  <button class="btn-done" type="button" data-mark-done><svg class="icon icon--sm"><use href="#i-check"/></svg> Mark done</button>
-                </li>
-                <li class="activity">
-                  <span class="activity__icon activity__icon--call" title="Call"><svg class="icon"><use href="#i-phone"/></svg></span>
-                  <div class="activity__main"><p class="activity__summary">Discovery call with CFO</p><p class="activity__related"><a href="opportunities.html">Payroll Outsourcing</a> · Elsewedy Electric</p></div>
-                  <span class="activity__due activity__due--today"><svg class="icon icon--xs"><use href="#i-clock"/></svg>Today, 11:30 AM</span>
-                  <button class="btn-done" type="button" data-mark-done><svg class="icon icon--sm"><use href="#i-check"/></svg> Mark done</button>
-                </li>
-                <li class="activity">
-                  <span class="activity__icon activity__icon--todo" title="To-Do"><svg class="icon"><use href="#i-square-check"/></svg></span>
-                  <div class="activity__main"><p class="activity__summary">Update pricing sheet</p><p class="activity__related"><a href="opportunities.html">ERP Rollout – Phase 2</a> · Talaat Moustafa Group</p></div>
-                  <span class="activity__due activity__due--today"><svg class="icon icon--xs"><use href="#i-clock"/></svg>Today, 1:00 PM</span>
-                  <button class="btn-done" type="button" data-mark-done><svg class="icon icon--sm"><use href="#i-check"/></svg> Mark done</button>
-                </li>
-                <li class="activity">
-                  <span class="activity__icon activity__icon--email" title="Email"><svg class="icon"><use href="#i-mail"/></svg></span>
-                  <div class="activity__main"><p class="activity__summary">Send meeting minutes</p><p class="activity__related"><a href="opportunities.html">Fleet Tracking Platform</a> · Ministry of Transport</p></div>
-                  <span class="activity__due activity__due--today"><svg class="icon icon--xs"><use href="#i-clock"/></svg>Today, 3:00 PM</span>
-                  <button class="btn-done" type="button" data-mark-done><svg class="icon icon--sm"><use href="#i-check"/></svg> Mark done</button>
-                </li>
-                <li class="activity">
-                  <span class="activity__icon activity__icon--call" title="Call"><svg class="icon"><use href="#i-phone"/></svg></span>
-                  <div class="activity__main"><p class="activity__summary">Introduce premium support plans</p><p class="activity__related"><a href="opportunities.html">Cloud Backup Service</a> · Fawry</p></div>
-                  <span class="activity__due activity__due--today"><svg class="icon icon--xs"><use href="#i-clock"/></svg>Today, 4:30 PM</span>
-                  <button class="btn-done" type="button" data-mark-done><svg class="icon icon--sm"><use href="#i-check"/></svg> Mark done</button>
-                </li>
-              </ul>
-
-              <ul class="activity-list tab-panel" id="act-upcoming" role="tabpanel" hidden>
-                <li class="activity">
-                  <span class="activity__icon activity__icon--meeting" title="Meeting"><svg class="icon"><use href="#i-calendar"/></svg></span>
-                  <div class="activity__main"><p class="activity__summary">Solution demo for operations team</p><p class="activity__related"><a href="opportunities.html">Data Center Migration</a> · Housing and Development Bank</p></div>
-                  <span class="activity__due"><svg class="icon icon--xs"><use href="#i-calendar"/></svg>16 Dec 2026</span>
-                  <button class="btn-done" type="button" data-mark-done><svg class="icon icon--sm"><use href="#i-check"/></svg> Mark done</button>
-                </li>
-                <li class="activity">
-                  <span class="activity__icon activity__icon--call" title="Call"><svg class="icon"><use href="#i-phone"/></svg></span>
-                  <div class="activity__main"><p class="activity__summary">Negotiate payment terms</p><p class="activity__related"><a href="opportunities.html">Core Banking Upgrade</a> · National Bank of Egypt</p></div>
-                  <span class="activity__due"><svg class="icon icon--xs"><use href="#i-calendar"/></svg>17 Dec 2026</span>
-                  <button class="btn-done" type="button" data-mark-done><svg class="icon icon--sm"><use href="#i-check"/></svg> Mark done</button>
-                </li>
-                <li class="activity">
-                  <span class="activity__icon activity__icon--email" title="Email"><svg class="icon"><use href="#i-mail"/></svg></span>
-                  <div class="activity__main"><p class="activity__summary">Send NDA for signature</p><p class="activity__related"><a href="opportunities.html">Warehouse Automation</a> · Juhayna Food Industries</p></div>
-                  <span class="activity__due"><svg class="icon icon--xs"><use href="#i-calendar"/></svg>18 Dec 2026</span>
-                  <button class="btn-done" type="button" data-mark-done><svg class="icon icon--sm"><use href="#i-check"/></svg> Mark done</button>
-                </li>
-                <li class="activity">
-                  <span class="activity__icon activity__icon--todo" title="To-Do"><svg class="icon"><use href="#i-square-check"/></svg></span>
-                  <div class="activity__main"><p class="activity__summary">Prepare tender documents</p><p class="activity__related"><a href="opportunities.html">Fleet Tracking Platform</a> · Ministry of Transport</p></div>
-                  <span class="activity__due"><svg class="icon icon--xs"><use href="#i-calendar"/></svg>20 Dec 2026</span>
-                  <button class="btn-done" type="button" data-mark-done><svg class="icon icon--sm"><use href="#i-check"/></svg> Mark done</button>
-                </li>
-                <li class="activity">
-                  <span class="activity__icon activity__icon--meeting" title="Meeting"><svg class="icon"><use href="#i-calendar"/></svg></span>
-                  <div class="activity__main"><p class="activity__summary">Executive sponsor meeting</p><p class="activity__related"><a href="opportunities.html">ERP Rollout – Phase 2</a> · Talaat Moustafa Group</p></div>
-                  <span class="activity__due"><svg class="icon icon--xs"><use href="#i-calendar"/></svg>21 Dec 2026</span>
-                  <button class="btn-done" type="button" data-mark-done><svg class="icon icon--sm"><use href="#i-check"/></svg> Mark done</button>
-                </li>
-                <li class="activity">
-                  <span class="activity__icon activity__icon--call" title="Call"><svg class="icon"><use href="#i-phone"/></svg></span>
-                  <div class="activity__main"><p class="activity__summary">Renewal check-in</p><p class="activity__related"><a href="opportunities.html">HR Portal Licenses</a> · Orascom Construction</p></div>
-                  <span class="activity__due"><svg class="icon icon--xs"><use href="#i-calendar"/></svg>23 Dec 2026</span>
-                  <button class="btn-done" type="button" data-mark-done><svg class="icon icon--sm"><use href="#i-check"/></svg> Mark done</button>
-                </li>
-              </ul>
-              <footer class="card__footer">
-                <span>Showing 6 of 9 overdue</span>
-                <a class="link" href="activities.html">View all activities <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a>
-              </footer>
+              <ul class="activity-list tab-panel" id="act-overdue" role="tabpanel"></ul>
+              <ul class="activity-list tab-panel" id="act-today" role="tabpanel" hidden></ul>
+              <ul class="activity-list tab-panel" id="act-upcoming" role="tabpanel" hidden></ul>
+              <footer class="card__footer" id="dash-act-page"><span></span><a class="link" href="activities.html">Open Activities <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a></footer>
             </div>
 
-            <!-- Tab 3: Top opportunities -->
             <div class="tab-panel" id="dash-opps" role="tabpanel" hidden>
-              <div class="panel-bar"><p class="card__subtitle">The 6 highest-value open opportunities</p></div>
-              <div class="card__body card__body--flush table-wrap">
-                <table class="table table--wrap">
-                  <thead>
-                    <tr>
-                      <th class="first">Opportunity</th>
-                      <th>Customer</th>
-                      <th>Salesperson</th>
-                      <th>Stage</th>
-                      <th class="num is-sorted">Expected revenue <svg class="icon"><use href="#i-arrow-down"/></svg></th>
-                      <th>Probability</th>
-                      <th class="last">Expected closing</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td class="first"><a class="cell-title" href="opportunities.html">Core Banking Upgrade</a></td>
-                      <td>National Bank of Egypt</td>
-                      <td><span class="person"><span class="avatar avatar--sm">MA</span>Mona Adel</span></td>
-                      <td><span class="badge badge--stage-negotiation">Negotiation</span></td>
-                      <td class="num">EGP 1,450,000</td>
-                      <td><div class="meter-cell"><span class="meter meter--success"><span class="meter__fill" style="width:80%"></span></span><span class="meter-cell__value">80%</span></div></td>
-                      <td class="last nowrap">22 Dec 2026</td>
-                    </tr>
-                    <tr>
-                      <td class="first"><a class="cell-title" href="opportunities.html">ERP Rollout – Phase 2</a></td>
-                      <td>Talaat Moustafa Group</td>
-                      <td><span class="person"><span class="avatar avatar--sm">AH</span>Ahmed Hassan</span></td>
-                      <td><span class="badge badge--stage-proposal">Proposal</span></td>
-                      <td class="num">EGP 1,120,000</td>
-                      <td><div class="meter-cell"><span class="meter"><span class="meter__fill" style="width:55%"></span></span><span class="meter-cell__value">55%</span></div></td>
-                      <td class="last nowrap">28 Dec 2026</td>
-                    </tr>
-                    <tr>
-                      <td class="first"><a class="cell-title" href="opportunities.html">Fleet Tracking Platform</a></td>
-                      <td>Ministry of Transport</td>
-                      <td><span class="person"><span class="avatar avatar--sm">KF</span>Karim Fathy</span></td>
-                      <td><span class="badge badge--stage-negotiation">Negotiation</span></td>
-                      <td class="num">EGP 980,000</td>
-                      <td><div class="meter-cell"><span class="meter meter--success"><span class="meter__fill" style="width:70%"></span></span><span class="meter-cell__value">70%</span></div></td>
-                      <td class="last nowrap">30 Dec 2026</td>
-                    </tr>
-                    <tr>
-                      <td class="first"><a class="cell-title" href="opportunities.html">Data Center Migration</a></td>
-                      <td>Housing and Development Bank</td>
-                      <td><span class="person"><span class="avatar avatar--sm">MA</span>Mona Adel</span></td>
-                      <td><span class="badge badge--stage-qualified">Qualified</span></td>
-                      <td class="num">EGP 860,000</td>
-                      <td><div class="meter-cell"><span class="meter meter--warning"><span class="meter__fill" style="width:35%"></span></span><span class="meter-cell__value">35%</span></div></td>
-                      <td class="last nowrap">31 Dec 2026</td>
-                    </tr>
-                    <tr>
-                      <td class="first"><a class="cell-title" href="opportunities.html">HR Portal Licenses</a></td>
-                      <td>Orascom Construction</td>
-                      <td><span class="person"><span class="avatar avatar--sm">AH</span>Ahmed Hassan</span></td>
-                      <td><span class="badge badge--stage-proposal">Proposal</span></td>
-                      <td class="num">EGP 720,000</td>
-                      <td><div class="meter-cell"><span class="meter"><span class="meter__fill" style="width:50%"></span></span><span class="meter-cell__value">50%</span></div></td>
-                      <td class="last nowrap">29 Dec 2026</td>
-                    </tr>
-                    <tr>
-                      <td class="first"><a class="cell-title" href="opportunities.html">Cybersecurity Assessment</a></td>
-                      <td>Banque Misr</td>
-                      <td><span class="person"><span class="avatar avatar--sm">NH</span>Nour El-Din Hamdy</span></td>
-                      <td><span class="badge badge--stage-qualified">Qualified</span></td>
-                      <td class="num">EGP 640,000</td>
-                      <td><div class="meter-cell"><span class="meter meter--warning"><span class="meter__fill" style="width:30%"></span></span><span class="meter-cell__value">30%</span></div></td>
-                      <td class="last nowrap">31 Dec 2026</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <footer class="card__footer">
-                <span>6 of 128 open opportunities</span>
-                <a class="link" href="opportunities.html">View all opportunities <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a>
-              </footer>
+              <div class="panel-bar"><p class="card__subtitle">The highest-value open opportunities</p></div>
+              <div class="table-wrap" id="dash-opps-table"></div>
+              <footer class="card__footer" id="dash-opps-foot"></footer>
             </div>
 
-            <!-- Tab 4: Salesperson leaderboard -->
             <div class="tab-panel" id="dash-leaderboard" role="tabpanel" hidden>
-              <div class="panel-bar"><p class="card__subtitle">Ranked by revenue won · December 2026</p></div>
-              <div class="card__body card__body--flush table-wrap">
-              <table class="table">
-                <thead>
-                  <tr>
-                    <th class="first center">Rank</th>
-                    <th>Salesperson</th>
-                    <th>Sales team</th>
-                    <th class="num">Deals won</th>
-                    <th class="num is-sorted">Revenue won <svg class="icon"><use href="#i-arrow-down"/></svg></th>
-                    <th class="last">Target achievement</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="first center"><span class="rank rank--1">1</span></td>
-                    <td><span class="person"><span class="avatar avatar--sm">MA</span>Mona Adel</span></td>
-                    <td>Corporate Sales</td>
-                    <td class="num">7</td>
-                    <td class="num">EGP 1,020,000</td>
-                    <td class="last"><div class="target-cell"><span class="meter meter--success"><span class="meter__fill" style="width:100%"></span></span><span class="target-cell__text"><strong>102%</strong> of EGP 1,000,000</span></div></td>
-                  </tr>
-                  <tr>
-                    <td class="first center"><span class="rank rank--2">2</span></td>
-                    <td><span class="person"><span class="avatar avatar--sm">AH</span>Ahmed Hassan</span></td>
-                    <td>Corporate Sales</td>
-                    <td class="num">5</td>
-                    <td class="num">EGP 760,000</td>
-                    <td class="last"><div class="target-cell"><span class="meter"><span class="meter__fill" style="width:84%"></span></span><span class="target-cell__text"><strong>84%</strong> of EGP 900,000</span></div></td>
-                  </tr>
-                  <tr>
-                    <td class="first center"><span class="rank rank--3">3</span></td>
-                    <td><span class="person"><span class="avatar avatar--sm">KF</span>Karim Fathy</span></td>
-                    <td>Government Sales</td>
-                    <td class="num">4</td>
-                    <td class="num">EGP 640,000</td>
-                    <td class="last"><div class="target-cell"><span class="meter"><span class="meter__fill" style="width:80%"></span></span><span class="target-cell__text"><strong>80%</strong> of EGP 800,000</span></div></td>
-                  </tr>
-                  <tr>
-                    <td class="first center"><span class="rank">4</span></td>
-                    <td><span class="person"><span class="avatar avatar--sm">YS</span>Youssef Samir</span></td>
-                    <td>SME Sales</td>
-                    <td class="num">4</td>
-                    <td class="num">EGP 430,000</td>
-                    <td class="last"><div class="target-cell"><span class="meter meter--warning"><span class="meter__fill" style="width:72%"></span></span><span class="target-cell__text"><strong>72%</strong> of EGP 600,000</span></div></td>
-                  </tr>
-                  <tr>
-                    <td class="first center"><span class="rank">5</span></td>
-                    <td><span class="person"><span class="avatar avatar--sm">SI</span>Salma Ibrahim</span></td>
-                    <td>SME Sales</td>
-                    <td class="num">3</td>
-                    <td class="num">EGP 330,000</td>
-                    <td class="last"><div class="target-cell"><span class="meter meter--warning"><span class="meter__fill" style="width:55%"></span></span><span class="target-cell__text"><strong>55%</strong> of EGP 600,000</span></div></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <footer class="card__footer">
-              <span>Team total: <strong>23</strong> deals won · <strong>EGP 3,180,000</strong></span>
-              <a class="link" href="report-salespersons.html">Performance report <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg></a>
-            </footer>
+              <div class="panel-bar"><p class="card__subtitle" id="dash-leader-note"></p></div>
+              <div class="table-wrap" id="dash-leader-table"></div>
+              <footer class="card__footer"><span id="dash-leader-total"></span></footer>
             </div>
           </section>
 
@@ -821,6 +378,21 @@
   </div>
 </div>
 
+<!-- The records behind a figure -->
+<div class="modal" id="dash-list" hidden>
+  <div class="modal__backdrop" data-list-close></div>
+  <div class="modal__panel modal__panel--list" role="dialog" aria-modal="true" aria-labelledby="dash-list-title">
+    <div class="modal__header"><div><h2 class="modal__title" id="dash-list-title"></h2><p class="card__subtitle" id="dash-list-sub"></p></div>
+      <button class="icon-btn" type="button" data-list-close aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <div class="modal__list" id="dash-list-body" tabindex="0"></div>
+  </div>
+</div>
+
+<script src="js/dashboard-data.js"></script>
+<script src="js/roles.js"></script>
+<script src="js/crm-pages.js"></script>
+<script src="js/crm.js"></script>
 <script src="js/layout.js"></script>
+<script src="js/dashboard.js"></script>
 </body>
 </html>

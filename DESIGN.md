@@ -216,13 +216,13 @@ Pill, `padding 2px 10px`, 12px/500, gap 4px.
 
 ### CRM stage & status badges (defined once; reuse everywhere)
 The portal's Opportunities list already maps stages to badge variants:
-`Lead → neutral · Qualified → primary · Proposal → primary · Negotiation → warning · Won → success · Lost → danger`.
+`Lead (renamed New in the mockups) → neutral · Qualified → primary · Proposal → primary · Negotiation → warning · Won → success · Lost → danger`.
 
-**Decision (approved 2026-12-02): mockups use the portal's stage names and badge mapping as-is.**
+**Decision (approved 2026-12-02): mockups use the portal's stage names and badge mapping.** Changed 2026-12-21: the first stage is **New**, not the portal's "Lead", because users confused it with the Leads records.
 
 | Stage | Badge variant | Chart/bar fill token | Fill |
 |---|---|---|---|
-| Lead | neutral | `--stage-lead` | `#94a3b8` (slate-400) |
+| New | neutral | `--stage-new` | `#94a3b8` (slate-400) |
 | Qualified | primary | `--stage-qualified` | `#60a5fa` (blue-400) |
 | Proposal | primary | `--stage-proposal` | `#2563eb` (blue-600) |
 | Negotiation | warning | `--stage-negotiation` | `#d97706` |
@@ -292,23 +292,34 @@ Classes live in `css/components.css` / `css/layout.css`; reuse them on every pag
 | Stage pipeline bars | `.stage-bars` | Per stage: dot + name (112px) · 20px bar radius 4 in `--stage-*` colour with count inside (white 13.2px/600) · value (14.8px/500) + count line (13.2px muted). Bar length = value |
 | Column chart | `.column-chart` (inline SVG) | Grid `--chart-grid`, axis labels 10px muted, bars radius 3, 22px wide, 4px gap within group; Won = chart-1, Expected = chart-3; legend in card header |
 | Donut | `.donut` in `.donut-host` | Portal donut; stacks (chart above legend) below 448px container width, side-by-side above |
-| Activity list | `.activity-list` / `.activity` | Row `10px 20px`, border-bottom: 32px round type tile · summary 14.8px/500 + related line 13.2px muted (opportunity as link) · due date (overdue = danger 500, today = warning-strong) · "Mark done" button |
+| Activity list | `.activity-list` / `.activity` | Row `10px 20px`, border-bottom: 32px round type tile · summary 14.8px/500 + related line 13.2px muted (opportunity as link) · due date (overdue = danger 500, today = warning-strong) · View (`eye`) |
 | Activity type tiles | `.activity__icon--call/meeting/email/todo` | Call = primary (`phone`), Meeting = green chart-3 tint (`calendar`), Email = orange chart-2 tint (`mail`), To-Do = amber chart-4 tint (`square-check`) |
-| Mark done | `.btn-done` | 28px, radius 4, white, border; success check icon; hover success/10 + success border |
 | Tabs in a card | `.tabs.tabs--compact.tabs--inset` | Portal underline tabs with `10px 12px` padding and a count pill (`.count-pill`, danger variant for Overdue) |
 | Probability / target meter | `.meter` (+ `--success/--warning/--danger`) | Portal meter: 8px, full radius, fill colour + 15% track. Probability: ≥70% success, 40–69% primary, <40% warning. Target: ≥100% success, 75–99% primary, 50–74% warning, <50% danger |
 | Rank | `.rank` | 28px circle: #1 amber tint, #2 slate, #3 orange tint, others hover-bg |
 | Card footer | `.card__footer` | Border-top, `10px 20px`, 13.2px muted summary + "View all →" link |
 
-Dashboard grid: 6 KPI columns at ≥1440px (3 below); rows 2/3 = 2 and 3 equal columns (3-col row wraps to 2+1 below 1280); row 3 is **one full-width tabbed card** (`.dash-tabs-card`) with tabs **Won / Lost & Lead Sources (default) | My Activities (overdue count) | Top Opportunities | Salesperson Leaderboard**, to keep the page short. The first tab shows the Won vs. Lost donut, Top Loss Reasons and Leads by Source side by side in a `.panel-grid` of borderless `.panel-cell`s divided by 1px lines (stacked below 1024px). Each tab panel starts with a `.panel-bar` (subtitle on the left, optional filters on the right) and ends with its card footer. Filters inside a tab use **pill sub-filters** (`.subtabs`) instead of a second underline tab bar.
+Dashboard (`index.html`): the page holds only the layout; `js/dashboard.js` calculates **every figure** from the sample records in `js/dashboard-data.js`, which add up to the reports (December 2026).
+
+- **Filters** in a strip under the page header, always visible: **Period** (month, quarter, year), **Show** (My records, My team, All teams, one team), **Salesperson** and **Industry** (comboboxes). Salesperson offers the people of the chosen Show; in "My records" it offers everybody and widens Show to All teams. "Clear filters" returns to This Month + My records. The choices are in the address, so Back from a record restores them.
+- The label is **Probability (Win Odds)** on the opportunity form, view and list, the pipeline and the dashboard (the reports still say Probability / weighted).
+- **Default** is My records (the user is a salesperson); team leaders should start on My team, managers on All teams.
+- Open pipeline figures are as of today; Period applies to won, lost, win rate, targets and leads. Target of a period = yearly target / 12 x months. Targets are not set per industry, so they are hidden while an industry is chosen.
+- **6 KPI cards** (6 columns from 1440px, 3 below), **Pipeline by Stage** (open stages only) and **Won vs. Target** (last 6 months; 12 for This Year). Every figure, bar and legend row opens the list of its records; Overdue Activities opens the activities tab.
+- **One tabbed card:** Won / Lost & Lead Sources (default), Needs Attention (closing date passed, or no next activity), My Activities ("Activities" for other scopes; View icon only), Top Opportunities, Salesperson Leaderboard (one salesperson: their whole team, own row highlighted).
+- `opportunities.html` and `activities.html` also load the data file, so a record outside their first page of rows can be opened from the dashboard.
 
 ## 7c. List page pattern (configuration & record lists)
 Every list page = page header (breadcrumb `CRM › Configuration › X`, title, one-line description) +
 optional `.note` (blue info strip) + `.card.table-card`:
 - `.table-toolbar`: `.toolbar-search` ("Search X…"), Filters (secondary), then right-aligned count, Refresh / Density / Columns icon buttons, Trash (secondary) and `+ New x` (primary sm, lower-case noun as in the portal).
-- `.table`: first column is the record name (link opens the edit drawer), sortable headers show `chevrons-up-down`, the sorted one an arrow; archived rows are muted with an "Archived" neutral badge; trailing Actions column = View (`eye`), Edit (`pencil`), Delete (`trash-2`) 32px ghost buttons.
+- `.table`: first column is the record name (link opens the full-screen view), sortable headers show `chevrons-up-down`, the sorted one an arrow; archived rows are muted with an "Archived" neutral badge; trailing Actions column = View (`eye`), Edit (`pencil`), Delete (`trash-2`) 32px ghost buttons.
 - `.pagination`: "Showing 1–N of N", Rows per page select, page buttons.
-- **Drawer** (`[data-record-drawer]`, 576px): title "New x" / "Edit x" / "X details" (view = read-only, Close only); 2-column `.form-grid`; required fields marked `*`; help text under fields; footer Cancel + Save. Save shows a toast "X saved."
+- **Drawer** (`[data-record-drawer]`, 576px): title "New x" / "Edit x"; 2-column `.form-grid`; required fields marked `*`; help text under fields; footer Cancel + Save. Save shows a toast "X saved."
+- **Record view (all Configuration and Sales list pages):** the name link and the View (`eye`) button both open the record **read-only in the full content panel**, not in the drawer. Page header: breadcrumb `CRM › Configuration › X (link to list) › Name`, record name as title, **Edit** and **Delete** on the right. Body: `.detail-layout` = Details card (2/3, 2-column `.detail-grid`, uppercase muted labels) + Audit card (1/3, Created / Updated). Address `#view/<id>`, so the browser Back button returns to the list. Edit opens the usual drawer on top; Save refreshes the view and the row. A page opts in by containing `[data-record-view]`. Accounts have the **tabs** Details and **Opportunities**: all opportunities of the account, open and closed, newest created first (name as link, stage, expected revenue, salesperson, created). Leads and opportunities have **tabs** in the main card: **Details** (always opens first) and **Activities** (read-only, with the number of open activities). On opportunities it has the columns Activity, **Stage when created** (the stage the opportunity had when the activity was added; it never changes afterwards) and Status. Opportunities (list and pipeline) also have **History**: a read-only log, newest first, of the creation and every change of stage (won, lost with its reason, reopened), with date, time and "by" the user who made the change (not the salesperson of the opportunity).
+- **Configuration screens are for data entry, not reporting:** lists and views show entered fields only. Calculated performance figures (pipeline, won, achievement) belong in Reporting. Applied to all six Configuration pages.
+- **Reorderable lists** (`<tbody data-sortable>`): drag a row by its handle, or focus the handle and press ↑ ↓. The sequence number follows the position; typing a sequence in the form moves the row.
+- **Edit mode only (Leads and Opportunities; decided 2026-12-21):** adding, editing, completing or removing activities, Convert, Disqualify, Mark won and Mark lost are available only in the Edit drawer. The list, the full-screen view and the New form never offer them; Next activity in the list is display-only.
 - **Delete** opens the confirm modal ("“Name” will be moved to Trash.") with a destructive Delete button, then a toast.
 - Rows carry their values in `data-record='{…}'`; `js/layout.js` fills the drawer from it.
 - Form controls: text `.input`, lookups `.input-icon` (search icon), enums `.select` in `.select-wrap`, money `.input-affix` with "EGP" prefix, durations "in … days", booleans `.check` with help line, small enums `.segmented`, colours `.swatches`, multi-select `.chips-input` with avatar chips.
@@ -317,8 +328,8 @@ optional `.note` (blue info strip) + `.card.table-card`:
 ## 7d. Configuration data model (simplified from Odoo CRM)
 | Screen | Fields kept | Odoo features left out (flexibility / advanced) |
 |---|---|---|
-| Sales Teams (`crm.team`) | Name*, Team leader, Members, Monthly target (EGP), Active | Email alias, company, leads/pipeline toggles, assignment rules & domains, dashboard settings, colour |
-| Salespersons (`res.users` in a team) | Employee* (portal user), Email (read-only from HR), Sales team*, Role (Salesperson / Team leader), Monthly target, Active | Multi-team membership, assignment quotas & domains, access-rights groups |
+| Sales Teams (`crm.team`) | Name*, Team leader, Members, Yearly target + currency (EGP default, USD, EUR, SAR, AED), Active | Email alias, company, leads/pipeline toggles, assignment rules & domains, dashboard settings, colour |
+| Salespersons (`res.users` in a team) | Employee* (portal user), Email (read-only from HR), Sales team*, Role (Salesperson / Team leader), Yearly target + currency, Active | Multi-team membership, assignment quotas & domains, access-rights groups |
 | Pipeline Stages (`crm.stage`) | Name*, Sequence (drag to reorder), Stage type (Open / Won / Lost), Fold in pipeline, Requirements | Per-team stages, automated probability. *Lost* is kept as a stage to match the portal's existing enum (Odoo archives lost deals instead). |
 | Activity Types (`mail.activity.type`) | Name*, Category (Call, Meeting, Email, To-Do, Upload document; sets the icon), Default summary, Default due (in N days), Active | Custom icons, decoration colours, chaining/suggested next activities, default user, "after previous deadline" delay mode, model restrictions, default note |
 | Tags (`crm.tag`) | Name*, Colour (8 portal colours) | 12-index Odoo colour palette |
@@ -327,18 +338,18 @@ optional `.note` (blue info strip) + `.card.table-card`:
 ## 7e. Sales screens (simplified from Odoo CRM)
 | Screen | Pattern | Key elements |
 |---|---|---|
-| My Pipeline (`pipeline.html`) | Kanban | Toolbar (search, "My pipeline / team / all" select, Filters, Kanban/List switch, + New opportunity), summary line (open count, pipeline, weighted, won this month, overdue), one column per stage with count, EGP sum and stage-colour bar; Won and Lost columns folded (48px, click to expand); quick "+" per open stage; cards show name, customer, revenue, tags, priority stars, next activity and owner avatar; drag a card to change stage (to Lost asks for a loss reason) |
+| My Pipeline (`pipeline.html`) | Kanban | Toolbar (search, "My pipeline / team / all" select, Filters, Kanban/List switch, + New opportunity), summary line (open count, pipeline, weighted, won this month, overdue), one column per stage with count, EGP sum and stage-colour bar; Won and Lost columns folded (48px, click to expand); quick "+" per open stage; cards show name, customer, revenue, tags, priority stars, next activity and owner avatar; drag a card to change stage (dropping on Lost asks for a loss reason first; Cancel leaves the card where it was). Card title opens the full-screen opportunity view; clicking the activity opens the activity editor (edit, done / to do, delete), or schedules one when there is none. This is the one exception to the Edit-mode-only rule. Search, scope (mine / team / all) and **Filters** work: panel with Salesperson, Industry, then Account comboboxes (type to search, pick one; Salesperson offers the people of the chosen scope, or everybody in My pipeline, where a choice widens the scope to All teams; industry comes from the account, and choosing it narrows the Account list), Next activity, Priority, Type, Source, Tags, Expected closing; choices in a group widen, groups narrow; active filters show as removable chips; column and summary totals follow the visible cards |
 | Opportunities (`opportunities.html`) | List | Filter tabs Open / Won / Lost / All; columns Opportunity (+customer, stars), Stage badge, Revenue (+probability), Closing, Owner avatar, Next activity |
-| Leads (`leads.html`) | List | Filter tabs Active / Converted / Disqualified / All; columns Lead (+company, stars), Contact (+email), Source, Owner, Status (+created); row action **Convert** |
-| Accounts (`accounts.html`) | List | Keeps the live portal columns (Name + domains, Code, Status) and adds Industry, Owner and Open pipeline |
-| My Activities (`activities.html`) | List | Filter tabs All / Overdue / Today / Upcoming; columns Activity (type tile + summary), Related to (opportunity or lead + customer), Due (date + "3 days overdue" / "Today, 10:00 AM" / "in 2 days"); row action **Done** |
+| Leads (`leads.html`) | List | Filter tabs Active / Converted / Disqualified / All; columns Lead (+company, stars), Contact (+email), Source, Owner, Next activity, Status (+created); row actions View, Edit, Delete only |
+| Accounts (`accounts.html`) | List | Keeps the live portal columns (Name + domains, Code, Status) and Parent account, and adds Industry and Owner. No calculated figures |
+| My Activities (`activities.html`) | List | Filter tabs All / Overdue / Today / Upcoming; columns Activity (type tile + summary), Related to (opportunity or lead + customer), Due (date + "3 days overdue" / "Today, 10:00 AM" / "in 2 days"), Status; row actions View, Edit, Delete |
 
 **Activities on records** (like Odoo's activity list on a lead/opportunity):
 - An activity has exactly two states: **To do** and **Done**. Overdue / Today / Upcoming are not states; they are how a To-do activity is labelled from its due date (before today / today / later). Done activities can be moved back to To do ("Mark to do", ↺). Use these words consistently on every screen.
 - One shared **activity editor** modal (`[data-activity-modal]`): Related to (read-only), Activity type*, Due date*, Summary, Assigned to, Note, Status (To do / Done segmented); Delete when editing.
 - Opened from: the calendar-plus row action (new), the **next-activity** indicator on list rows and pipeline cards (edits the next open activity, or schedules one when there is none), and the record drawer.
 - Lead and opportunity drawers have tabs **Details | Activities (n open)**. The Activities tab lists all activities (open first by due date, then done, struck through) with ✓ mark done / ↺ mark not done, edit and remove, plus **Add activity**. Hidden when creating a new record.
-- **My Activities** has a Status column, a Mark done / Not done row toggle, and filter tabs **To do / Overdue / Today / Upcoming / Done / All** whose counts update live. Its drawer also has the To do / Done status.
+- **My Activities** has a Status column, View / Edit / Delete row actions (an activity is completed or reopened with Status in Edit mode; no Mark done in the list), and filter tabs **To do / Overdue / Today / Upcoming / Done / All** whose counts update live. Its drawer also has the To do / Done status.
 - Changes update the record's next-activity indicator immediately.
 
 Flows (modals, `.modal__panel--form`): **Mark lost** (loss reason required + note), **Convert lead** (opportunity name, create new or link existing account, salesperson, stage, revenue), **Disqualify lead** (reason). **Mark won** is a one-click action in the opportunity drawer footer (left side, edit mode only).
@@ -346,7 +357,7 @@ Flows (modals, `.modal__panel--form`): **Mark lost** (loss reason required + not
 New components: `.kanban*`, `.kanban-card*`, `.stars` (display) / `.star-input` (3-star priority input), `.next-act--overdue/today/planned/none`, `.row-btn` (Convert) / `.row-btn--done`, `.card-tabs` (filter tabs at the top of a table card, with count pills), `.view-switch`, `.btn--success-outline` / `.btn--danger-outline`, `.table--wrap` (lets long names wrap so tables fit 1280px).
 
 Data model (fields kept):
-- **Opportunity**: name*, customer account*, contact person, stage, type (New business / Upsell / Renewal), expected revenue (EGP), probability %, expected closing, priority (0–3 stars), email, phone, salesperson, sales team (from salesperson), source, tags, description. Left out: multi-currency, recurring revenue/plans, parent opportunity, campaign/medium (UTM), lead scoring, automatic probability, multi-company, quotation/sales-order links.
+- **Opportunity**: name*, customer account*, contact person, stage, type (New business / Upsell / Renewal), expected revenue (EGP), currency (EGP default), probability %, expected closing, priority (0–3 stars), email, phone, salesperson, sales team (from salesperson), source, tags, description, loss reason (set by Mark lost). Won and Lost are set only by Mark won / Mark lost; choosing an open stage reopens the opportunity. Left out: exchange rates / currency conversion, recurring revenue/plans, parent opportunity, campaign/medium (UTM), lead scoring, automatic probability, multi-company, quotation/sales-order links.
 - **Lead**: title*, source, priority, company name, contact name, email, phone, salesperson, sales team, notes; status New / Contacted / Converted / Disqualified. Left out: lead mining/enrichment, duplicate merge wizard, address & website fields, job position, language, UTM fields.
 - **Account**: name*, code, industry, domains, parent account, city, phone, account manager, notes, active. Left out: contacts tab, tax ID, payment terms, pricelists, bank accounts, full address.
 - **Activity**: type*, due date*, summary, related to* (opportunity or lead), assigned to, note. Left out: chained/suggested next activity, "done with feedback", calendar sync, recurring activities.

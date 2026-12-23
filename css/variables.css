@@ -86,7 +86,7 @@
   --chart-track: var(--slate-100);
 
   /* ---- CRM stages (badge variant + solid fill) ------------------------- */
-  --stage-lead: var(--slate-400);
+  --stage-new: var(--slate-400);
   --stage-qualified: var(--blue-400);
   --stage-proposal: var(--blue-600);
   --stage-negotiation: var(--warning);
@@ -245,6 +245,13 @@
   --z-toast: 80;
 
   /* ---- Kanban ---------------------------------------------------------- */
+  --filter-panel-w: 640px;
+  --combobox-h: 256px;
+  --combobox-bar-w: 184px;
+  --act-stage-w: 160px;
+  --act-status-w: 88px;
+  --modal-list-w: 1080px;
+  --filter-panel-h: min(440px, 60vh);
   --kanban-col-min: 232px;
   --kanban-col-max: 340px;
   --kanban-folded-w: 48px;
